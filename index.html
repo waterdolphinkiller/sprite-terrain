@@ -1,0 +1,1505 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpriteTerrain — Free 47-Tile Blob Autotile &amp; Seamless 2D Terrain Generator (Godot 4, Tiled, LDtk, Unity)</title>
+  <meta name="description" content="Free open-source 47-tile blob autotile and seamless 2D terrain tileset generator. Synthesize normal maps, chamfered physics colliders, Shore SDF water shaders, and 256x256 worlds across Top-Down, 2:1 Isometric, and Side-View for Godot 4.3, Tiled, LDtk, Unity 2D, and RPG Maker." />
+  <meta name="keywords" content="47-tile blob autotile generator, seamless 2D terrain tileset generator, Godot 4 TileMapLayer TileSet generator, Godot 4 water shader, Tiled WangSet exporter, LDtk IntGrid generator, Unity 2D RuleTile, RPG Maker A2 autotile, 2:1 isometric tileset generator, 2D normal map atlas, game dev MCP server" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SpriteTerrain" />
+  <meta property="og:title" content="SpriteTerrain — Free 47-Tile Blob Autotile &amp; Seamless 2D Terrain Generator" />
+  <meta property="og:description" content="Turn 2–3 raw textures into seamless 47-tile blob atlases, chamfered collision polygons, normal maps, and living HD-2D worlds for Godot 4.3, Tiled, LDtk, Unity 2D, and RPG Maker. Zero dependencies, MIT licensed." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SpriteTerrain — 47-Tile Autotile &amp; HD-2D World Forge" />
+  <meta name="twitter:description" content="Open-source 47-tile blob autotile generator with Top-Down, 2:1 Isometric &amp; Side-View preview, Godot 4.3 .tscn/.gdshader exports, CLI &amp; MCP Server." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SpriteTerrain",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "license": "https://opensource.org/licenses/MIT",
+    "softwareVersion": "1.0.0",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free open-source 47-tile blob autotile and seamless 2D terrain generator exporting diffuse atlases, Sobel normal maps, chamfered collision polygons, Shore SDF water shaders, and ready-to-run scenes for Godot 4.3, Tiled, LDtk, Unity 2D, and RPG Maker.",
+    "featureList": [
+      "47-Tile Blob Autotile Synthesis",
+      "Auto-Seamless Texture Feathering and 128x128 HD Support",
+      "Top-Down, 2:1 Isometric, and Side-View Real-Time Preview",
+      "256x256 Viewport-Streamed Open-World Editor with Minimap",
+      "Automated 4-to-8 Vertex Shoreline Physics Colliders",
+      "Godot 4.3 TileMapLayer .tscn, .tres, and Shore SDF .gdshader Export",
+      "Tiled .tsx/.tmj, LDtk .ldtk, Unity RuleTile, and RPG Maker A2 Export",
+      "Zero-Dependency Node CLI and JSON-RPC 2.0 MCP Server"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I import a 47-tile blob autotile into Godot 4 TileMapLayer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Export the .zip bundle from SpriteTerrain and drop the assets/ and godot/ folders into your Godot 4.3+ project. Open godot/world_seed.tscn directly: the TileMapLayer comes pre-populated with binary tile_map_data, all 47 terrain peering bits, CanvasTexture normal maps, physics_layer_0 collision polygons, and the Shore SDF Living Water shader."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SpriteTerrain generate 2D physics collision polygons and normal maps automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. SpriteTerrain derives a Sobel tangent-space Normal Map Atlas for 2D directional lighting and computes chamfered 4-to-8 vertex shoreline collision polygons for every exposed blob tile, written natively into Godot physics_layer_0 and Tiled objectgroup tags."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I turn non-seamless AI or hand-painted textures into seamless tilesets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Enable Auto-Seamless when uploading any raw image or AI-generated texture. SpriteTerrain applies half-shift cosine diamond feathering to eliminate tiling seams, with optional pixel palette matching or full 128x128 HD brushwork preservation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I use SpriteTerrain's MCP server with Cursor, Claude Code, or Gemini CLI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Register packages/mcp-server/bin/mcp-server.mjs in your MCP client config. It exposes three zero-dependency JSON-RPC 2.0 tools: generate_terrain_bundle, inspect_47_bitmask, and generate_godot_water_shader."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SpriteTerrain free for commercial Steam and itch.io games?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. SpriteTerrain is 100% free and open-source under the MIT License. All exported tilesets, normal maps, shaders, and world files are yours to use in commercial Steam, itch.io, console, and mobile games with zero royalties or API fees."
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0a0c0b;
+      --surface: #101311;
+      --surface-2: #151917;
+      --ivory: #f2efe9;
+      --ivory-muted: #9e9a90;
+      --ivory-dim: #65625a;
+      --gold: #c8a96a;
+      --gold-soft: rgba(200, 169, 106, 0.16);
+      --sage: #7c9a7e;
+      --hairline: rgba(242, 239, 233, 0.09);
+      --hairline-strong: rgba(242, 239, 233, 0.18);
+    }
+
+    * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #2a2e2b transparent; }
+    *::-webkit-scrollbar { width: 5px; height: 5px; }
+    *::-webkit-scrollbar-thumb { background: #2a2e2b; border-radius: 999px; }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .pixel-canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+    /* Subtle museum-paper atmospheric grain (no cheap neon glows) */
+    .atelier-bg {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 169, 106, 0.07), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 85% 22%, rgba(124, 154, 126, 0.05), transparent 60%),
+        var(--obsidian);
+    }
+
+    /* Architectural hairline borders & refined transitions */
+    .hairline { border-color: var(--hairline); }
+    .hairline-strong { border-color: var(--hairline-strong); }
+
+    .btn-ivory {
+      background: var(--ivory);
+      color: #0b0d0c;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.35s ease;
+    }
+    .btn-ivory:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px -10px rgba(242, 239, 233, 0.25);
+    }
+
+    .btn-outline-noble {
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid var(--hairline-strong);
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-outline-noble:hover {
+      border-color: var(--gold);
+      background: rgba(200, 169, 106, 0.06);
+      transform: translateY(-1px);
+    }
+
+    /* Silky segmented pill controls */
+    .atelier-pill {
+      color: var(--ivory-muted);
+      transition: color 0.22s ease, background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    }
+    .atelier-pill:hover { color: var(--ivory); }
+    .atelier-pill.active {
+      background: rgba(200, 169, 106, 0.14);
+      color: #ebd5a7;
+      border-color: rgba(200, 169, 106, 0.42);
+    }
+
+    /* Smooth editorial reveal choreography */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle canvas frame corner ticks (cartographic precision) */
+    .carto-frame {
+      position: relative;
+      background: #0d100f;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 36px 90px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(242, 239, 233, 0.06);
+    }
+    .carto-corner {
+      position: absolute; width: 10px; height: 10px; pointer-events: none; z-index: 10;
+    }
+    .carto-tl { top: -1px; left: -1px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .carto-tr { top: -1px; right: -1px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+    .carto-bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .carto-br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+    .toast-noble {
+      animation: nobleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes nobleIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    details.faq-item summary { list-style: none; cursor: pointer; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item .faq-plus { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease; }
+    details.faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--gold); }
+  </style>
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/sprite-terrain/" />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/sprite-terrain/" />
+</head>
+<body class="atelier-bg selection:bg-[#c8a96a]/30 selection:text-[#f2efe9]">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-[#0a0c0b]/88 backdrop-blur-md border-b hairline">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap group">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="shrink-0 transition-transform duration-500 group-hover:rotate-45">
+          <rect x="2" y="2" width="8.5" height="8.5" stroke="#c8a96a" stroke-width="1.2"/>
+          <rect x="13.5" y="2" width="8.5" height="8.5" fill="#7c9a7e" fill-opacity="0.35" stroke="#f2efe9" stroke-opacity="0.45" stroke-width="1.2"/>
+          <rect x="2" y="13.5" width="8.5" height="8.5" fill="#c8a96a" fill-opacity="0.22" stroke="#f2efe9" stroke-opacity="0.45" stroke-width="1.2"/>
+          <rect x="13.5" y="13.5" width="8.5" height="8.5" stroke="#c8a96a" stroke-width="1.2"/>
+        </svg>
+        <span class="font-serif-display text-[21px] font-semibold tracking-tight text-[#f2efe9]">SpriteTerrain</span>
+        <span class="font-mono-code text-[10px] tracking-[0.16em] uppercase text-[#c8a96a]/85 pl-0.5">v1.0</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-8 text-[11px] tracking-[0.16em] uppercase text-[#9e9a90] whitespace-nowrap">
+        <a href="#stage" class="hover:text-[#f2efe9] transition-colors">Stage</a>
+        <a href="#craft" class="hover:text-[#f2efe9] transition-colors">Features</a>
+        <a href="#atlas" class="hover:text-[#f2efe9] transition-colors">47-Tile</a>
+        <a href="#exports" class="hover:text-[#f2efe9] transition-colors">Engines</a>
+        <a href="#automation" class="hover:text-[#f2efe9] transition-colors">CLI</a>
+        <a href="#faq" class="hover:text-[#f2efe9] transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+        <button id="btnNavExport" class="btn-outline-noble px-3.5 py-1.5 rounded-full text-[12px] tracking-wide whitespace-nowrap">
+          Export .zip
+        </button>
+        <a href="apps/studio/index.html" id="btnLaunchStudio" class="btn-ivory px-4 py-1.5 rounded-full text-[12px] font-medium tracking-wide whitespace-nowrap">
+          Open Studio
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="pt-9 md:pt-12 pb-16 md:pb-24 px-5 md:px-10">
+    <div class="max-w-[1320px] mx-auto">
+
+      <!-- Editorial Typographic Masthead (Balanced Above-the-Fold Rhythm + High-Intent US SEO Semantics) -->
+      <div class="max-w-3xl mx-auto text-center mb-9 md:mb-11">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border hairline-strong bg-[#101311]/85 mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c8a96a] shrink-0"></span>
+          <span class="font-mono-code text-[10px] tracking-[0.18em] uppercase text-[#c8a96a] whitespace-nowrap">Free 47-Tile Blob Autotile &amp; 2D Terrain Generator · MIT</span>
+        </div>
+
+        <h1 class="font-serif-display text-[40px] sm:text-[56px] md:text-[70px] font-medium leading-[0.98] tracking-[-0.02em] text-[#f2efe9] mb-4">
+          From raw textures to<br />
+          <span class="italic font-normal text-[#e5cfa1]">living 2D worlds.</span>
+        </h1>
+
+        <p class="text-[14px] md:text-[16px] leading-[1.68] text-[#9e9a90] max-w-2xl mx-auto font-light mb-7">
+          Generate seamless <span class="text-[#f2efe9]/90">47-tile blob tilesets</span>, Sobel 2D normal maps, chamfered collision polygons, and flowing water across
+          <span class="text-[#f2efe9]/90">Top-Down, 2:1 Isometric &amp; Side-View</span> — ready for Godot 4.3 TileMapLayer, Tiled WangSet, LDtk, Unity RuleTile, and RPG Maker.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="#stage" class="btn-ivory px-6 py-2.5 rounded-full text-[13px] font-medium tracking-wide whitespace-nowrap">
+            Sculpt Live Canvas
+          </a>
+          <button id="btnHeroExport" class="btn-outline-noble px-6 py-2.5 rounded-full text-[13px] tracking-wide whitespace-nowrap">
+            Download Engine Bundle (.zip)
+          </button>
+          <button id="btnHeroCopyCli" class="btn-outline-noble px-5 py-2.5 rounded-full text-[12px] font-mono-code text-[#c8a96a] tracking-tight whitespace-nowrap">
+            $ spriteterrain generate
+          </button>
+        </div>
+      </div>
+
+      <!-- MUSEUM-FRAMED INTERACTIVE LIVE WORLD STAGE -->
+      <div id="stage" class="carto-frame rounded-2xl overflow-hidden">
+        <span class="carto-corner carto-tl"></span>
+        <span class="carto-corner carto-tr"></span>
+        <span class="carto-corner carto-bl"></span>
+        <span class="carto-corner carto-br"></span>
+
+        <!-- Minimal Top Telemetry Strip -->
+        <div class="px-5 py-3 border-b hairline bg-[#0d100f]/95 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-4">
+            <span class="font-mono-code text-[10px] tracking-[0.2em] uppercase text-[#c8a96a]">Interactive Stage</span>
+            <span class="hidden sm:inline text-[#65625a]">|</span>
+            <span class="hidden sm:inline text-[11px] text-[#9e9a90]">Left-click to sculpt land · Right-click to carve rivers</span>
+          </div>
+          <div class="flex items-center gap-4 font-mono-code text-[11px] text-[#9e9a90]">
+            <span id="heroSeedBadge">SEED #73104</span>
+            <span class="text-[#c8a96a]">60 FPS · REAL-TIME</span>
+          </div>
+        </div>
+
+        <!-- Live 60 FPS Pixel-Art Viewport -->
+        <div class="relative bg-[#070908] flex items-center justify-center p-2 sm:p-4">
+          <canvas id="heroCanvas" width="560" height="340" class="pixel-canvas w-full h-auto max-h-[600px] object-contain rounded-lg cursor-crosshair"></canvas>
+        </div>
+
+        <!-- Refined Atelier Control Deck -->
+        <div class="px-5 py-3.5 border-t hairline bg-[#0e1110] flex flex-wrap items-center justify-between gap-3">
+          <!-- Perspective Switcher -->
+          <div class="flex items-center gap-1 p-1 rounded-full border hairline bg-[#0a0c0b]">
+            <button data-hproj="topdown" class="hproj-btn atelier-pill active px-3.5 py-1 rounded-full border border-transparent text-[11px] font-medium">Top-Down</button>
+            <button data-hproj="iso" class="hproj-btn atelier-pill px-3.5 py-1 rounded-full border border-transparent text-[11px] font-medium">2:1 Isometric</button>
+            <button data-hproj="side" class="hproj-btn atelier-pill px-3.5 py-1 rounded-full border border-transparent text-[11px] font-medium">Side-View</button>
+          </div>
+
+          <!-- Biome Switcher -->
+          <div class="flex items-center gap-1 p-1 rounded-full border hairline bg-[#0a0c0b]">
+            <button data-hbiome="meadow" class="hbiome-btn atelier-pill active px-3 py-1 rounded-full border border-transparent text-[11px]">Meadow</button>
+            <button data-hbiome="snow" class="hbiome-btn atelier-pill px-3 py-1 rounded-full border border-transparent text-[11px]">Snow</button>
+            <button data-hbiome="desert" class="hbiome-btn atelier-pill px-3 py-1 rounded-full border border-transparent text-[11px]">Desert</button>
+            <button data-hbiome="lava" class="hbiome-btn atelier-pill px-3 py-1 rounded-full border border-transparent text-[11px]">Magma</button>
+          </div>
+
+          <!-- Time of Day + Seed -->
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 p-1 rounded-full border hairline bg-[#0a0c0b]">
+              <button data-htod="golden" class="htod-btn atelier-pill active px-3 py-1 rounded-full border border-transparent text-[11px]">Golden</button>
+              <button data-htod="day" class="htod-btn atelier-pill px-3 py-1 rounded-full border border-transparent text-[11px]">Noon</button>
+              <button data-htod="night" class="htod-btn atelier-pill px-3 py-1 rounded-full border border-transparent text-[11px]">Moonlit</button>
+            </div>
+            <button id="btnHeroSeed" class="btn-outline-noble px-3.5 py-1.5 rounded-full text-[11px] font-mono-code text-[#e5cfa1]">
+              New Seed
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Proof Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 pt-8 border-t hairline text-center md:text-left">
+        <div>
+          <div class="font-serif-display text-[32px] font-medium text-[#f2efe9]">47-Tile</div>
+          <div class="text-[12px] text-[#9e9a90] mt-0.5">Canonical blob bitmasks &amp; colliders</div>
+        </div>
+        <div>
+          <div class="font-serif-display text-[32px] font-medium text-[#f2efe9]">256 × 256</div>
+          <div class="text-[12px] text-[#9e9a90] mt-0.5">Viewport-streamed open worlds</div>
+        </div>
+        <div>
+          <div class="font-serif-display text-[32px] font-medium text-[#f2efe9]">5 Engines</div>
+          <div class="text-[12px] text-[#9e9a90] mt-0.5">Godot 4.3 · Tiled · LDtk · Unity · RPGM</div>
+        </div>
+        <div>
+          <div class="font-serif-display text-[32px] font-medium text-[#f2efe9]">0 Deps</div>
+          <div class="text-[12px] text-[#9e9a90] mt-0.5">Deterministic local CLI &amp; MCP Server</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: ARCHITECTURAL CAPABILITIES ==================== -->
+  <section id="craft" class="py-20 md:py-28 px-6 md:px-10 border-t hairline">
+    <div class="max-w-[1320px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="font-mono-code text-[10px] tracking-[0.22em] uppercase text-[#c8a96a] mb-3">01 / Craft &amp; Architecture</div>
+          <h2 class="font-serif-display text-[38px] md:text-[54px] font-medium leading-[1.04] text-[#f2efe9]">
+            Built to eliminate days of<br /><span class="italic font-normal text-[#e5cfa1]">repetitive tile painting.</span>
+          </h2>
+        </div>
+        <p class="text-[14px] text-[#9e9a90] max-w-md leading-relaxed font-light">
+          Every pixel is synthesized deterministically from your input textures — no cloud latency, no per-image AI credit burn, and full artistic reproducibility across your team.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l hairline reveal">
+        <article class="p-8 border-r border-b hairline bg-[#0d100f]/45 hover:bg-[#121614] transition-colors duration-300">
+          <div class="font-mono-code text-[11px] text-[#c8a96a] mb-6">I.</div>
+          <h3 class="font-serif-display text-[25px] text-[#f2efe9] mb-3">Auto-Seamless &amp; HD</h3>
+          <p class="text-[13px] leading-[1.7] text-[#9e9a90] font-light">
+            Drop any raw photo or AI texture. Half-shift cosine diamond feathering removes tiling seams automatically, supporting pixel-art palette matching or full 128×128 hand-painted brushwork.
+          </p>
+        </article>
+
+        <article class="p-8 border-r border-b hairline bg-[#0d100f]/45 hover:bg-[#121614] transition-colors duration-300">
+          <div class="font-mono-code text-[11px] text-[#c8a96a] mb-6">II.</div>
+          <h3 class="font-serif-display text-[25px] text-[#f2efe9] mb-3">Three Perspectives</h3>
+          <p class="text-[13px] leading-[1.7] text-[#9e9a90] font-light">
+            Preview and sculpt the exact same material palette in 3/4 Top-Down, 2:1 Isometric 2.5D cutaway dioramas, and Side-View platformer cross-sections with parallax skies and caves.
+          </p>
+        </article>
+
+        <article class="p-8 border-r border-b hairline bg-[#0d100f]/45 hover:bg-[#121614] transition-colors duration-300">
+          <div class="font-mono-code text-[11px] text-[#c8a96a] mb-6">III.</div>
+          <h3 class="font-serif-display text-[25px] text-[#f2efe9] mb-3">Shore SDF Parity</h3>
+          <p class="text-[13px] leading-[1.7] text-[#9e9a90] font-light">
+            Exports a pixel-accurate grayscale Shore SDF depth map bound directly into Godot 4's Living Water shader — bringing shallow translucency, caustics, and lapping foam straight into your engine.
+          </p>
+        </article>
+
+        <article class="p-8 border-r border-b hairline bg-[#0d100f]/45 hover:bg-[#121614] transition-colors duration-300">
+          <div class="font-mono-code text-[11px] text-[#c8a96a] mb-6">IV.</div>
+          <h3 class="font-serif-display text-[25px] text-[#f2efe9] mb-3">47-Tile Physics</h3>
+          <p class="text-[13px] leading-[1.7] text-[#9e9a90] font-light">
+            Generates chamfered 4-to-8 vertex shoreline collision polygons for every exposed tile, written natively into Godot <code class="text-[#e5cfa1]">physics_layer_0</code> and Tiled <code class="text-[#e5cfa1]">&lt;objectgroup&gt;</code>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: LIVE 47-TILE ATLAS INSPECTOR ==================== -->
+  <section id="atlas" class="py-20 md:py-28 px-6 md:px-10 border-t hairline bg-[#0c0f0e]">
+    <div class="max-w-[1320px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-4 space-y-6 reveal">
+          <div class="font-mono-code text-[10px] tracking-[0.22em] uppercase text-[#c8a96a]">02 / Live Atlas Forge</div>
+          <h2 class="font-serif-display text-[38px] md:text-[48px] font-medium leading-[1.05] text-[#f2efe9]">
+            47 canonical tiles.<br /><span class="italic font-normal text-[#e5cfa1]">Synthesized in 2 ms.</span>
+          </h2>
+          <p class="text-[14px] leading-[1.7] text-[#9e9a90] font-light">
+            Every biome change in the Hero stage dynamically re-synthesizes a complete 12×4 Blob Atlas, Sobel-derived Normal Map for 2D lighting, and exact shoreline collision hulls.
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button data-amode="diffuse" class="amode-btn atelier-pill active px-4 py-1.5 rounded-full border hairline text-[12px]">Diffuse Atlas</button>
+            <button data-amode="normal" class="amode-btn atelier-pill px-4 py-1.5 rounded-full border hairline text-[12px]">Normal Map</button>
+            <button data-amode="collider" class="amode-btn atelier-pill px-4 py-1.5 rounded-full border hairline text-[12px]">Colliders</button>
+          </div>
+
+          <div class="pt-4 border-t hairline font-mono-code text-[11px] text-[#9e9a90]">
+            <div class="text-[10px] uppercase tracking-[0.18em] text-[#65625a] mb-1">Active Tile Telemetry</div>
+            <div id="atlasHoverReadout" class="text-[#e5cfa1]">Hover any tile on the 12×4 sheet to inspect bitmask</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 reveal">
+          <div class="carto-frame rounded-2xl p-4">
+            <span class="carto-corner carto-tl"></span>
+            <span class="carto-corner carto-br"></span>
+            <canvas id="atlasPreviewCanvas" width="768" height="256" class="pixel-canvas w-full h-auto rounded-lg cursor-crosshair"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: WYSIWYG 5-ENGINE EXPORTS ==================== -->
+  <section id="exports" class="py-20 md:py-28 px-6 md:px-10 border-t hairline">
+    <div class="max-w-[1320px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <div class="font-mono-code text-[10px] tracking-[0.22em] uppercase text-[#c8a96a] mb-3">03 / Engine Interoperability</div>
+          <h2 class="font-serif-display text-[38px] md:text-[52px] font-medium leading-[1.04] text-[#f2efe9]">
+            Drop straight into your<br /><span class="italic font-normal text-[#e5cfa1]">production engine.</span>
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5 p-1 rounded-full border hairline bg-[#0d100f]">
+          <button data-etab="tscn" class="etab-btn atelier-pill active px-3.5 py-1.5 rounded-full border border-transparent text-[11px] font-mono-code">Godot .tscn</button>
+          <button data-etab="shader" class="etab-btn atelier-pill px-3.5 py-1.5 rounded-full border border-transparent text-[11px] font-mono-code">.gdshader</button>
+          <button data-etab="ldtk" class="etab-btn atelier-pill px-3.5 py-1.5 rounded-full border border-transparent text-[11px] font-mono-code">LDtk .ldtk</button>
+          <button data-etab="tiled" class="etab-btn atelier-pill px-3.5 py-1.5 rounded-full border border-transparent text-[11px] font-mono-code">Tiled .tsx</button>
+          <button data-etab="unity" class="etab-btn atelier-pill px-3.5 py-1.5 rounded-full border border-transparent text-[11px] font-mono-code">Unity RuleTile</button>
+        </div>
+      </div>
+
+      <div class="carto-frame rounded-2xl overflow-hidden reveal">
+        <div class="px-5 py-3 border-b hairline bg-[#101311] flex items-center justify-between">
+          <span id="exportFileLabel" class="font-mono-code text-[11px] text-[#c8a96a]">godot/world_73104.tscn</span>
+          <div class="flex items-center gap-2">
+            <button id="btnCopyExport" class="btn-outline-noble px-3.5 py-1 rounded-full text-[11px]">Copy</button>
+            <button id="btnSectionZip" class="btn-ivory px-3.5 py-1 rounded-full text-[11px] font-medium">Download Full .zip</button>
+          </div>
+        </div>
+        <pre id="exportCodeBox" class="p-6 text-[12px] leading-[1.75] font-mono-code text-[#c9c5bc] overflow-x-auto max-h-[380px] bg-[#090b0a]"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: CLI & MCP AUTOMATION ==================== -->
+  <section id="automation" class="py-20 md:py-28 px-6 md:px-10 border-t hairline bg-[#0c0f0e]">
+    <div class="max-w-[1320px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <div class="font-mono-code text-[10px] tracking-[0.22em] uppercase text-[#c8a96a]">04 / Headless &amp; Agentic</div>
+          <h2 class="font-serif-display text-[38px] md:text-[48px] font-medium leading-[1.05] text-[#f2efe9]">
+            Native CLI &amp;<br /><span class="italic font-normal text-[#e5cfa1]">MCP Server.</span>
+          </h2>
+          <p class="text-[14px] leading-[1.75] text-[#9e9a90] font-light">
+            Generate complete multi-engine world bundles from CI pipelines or let AI coding agents — Cursor, Claude Code, and Gemini CLI — invoke SpriteTerrain directly via JSON-RPC 2.0 MCP.
+          </p>
+          <div class="pt-2 flex items-center gap-3">
+            <button id="btnCopyMcp" class="btn-outline-noble px-5 py-2.5 rounded-full text-[12px]">Copy MCP Config</button>
+            <a href="#stage" class="btn-ivory px-5 py-2.5 rounded-full text-[12px] font-medium">Launch Full Studio</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5 reveal">
+          <div class="carto-frame rounded-2xl overflow-hidden">
+            <div class="px-5 py-2.5 border-b hairline bg-[#101311] flex items-center justify-between">
+              <span class="font-mono-code text-[10px] uppercase tracking-[0.18em] text-[#9e9a90]">Headless CLI</span>
+              <button id="btnCopyCli2" class="text-[11px] font-mono-code text-[#c8a96a] hover:text-[#f2efe9] transition">Copy</button>
+            </div>
+            <pre class="p-5 text-[12px] font-mono-code text-[#e5cfa1] overflow-x-auto bg-[#090b0a]">node packages/cli/bin/spriteterrain.mjs generate \
+  --seed 73104 --size 64x40 --tile 32 --proj topdown --out ./export</pre>
+          </div>
+
+          <div class="carto-frame rounded-2xl overflow-hidden">
+            <div class="px-5 py-2.5 border-b hairline bg-[#101311] flex items-center justify-between">
+              <span class="font-mono-code text-[10px] uppercase tracking-[0.18em] text-[#9e9a90]">MCP Client Config (3 Tools)</span>
+              <span class="font-mono-code text-[10px] text-[#7c9a7e]">Zero Runtime Dependencies</span>
+            </div>
+            <pre id="mcpConfigPre" class="p-5 text-[12px] font-mono-code text-[#c9c5bc] overflow-x-auto bg-[#090b0a]">{
+  "mcpServers": {
+    "spriteterrain": {
+      "command": "node",
+      "args": ["packages/mcp-server/bin/mcp-server.mjs"]
+    }
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: DEVELOPER FAQ (HIGH-INTENT US SEO) ==================== -->
+  <section id="faq" class="py-20 md:py-26 px-6 md:px-10 border-t hairline">
+    <div class="max-w-[920px] mx-auto">
+      <div class="mb-12 reveal">
+        <div class="font-mono-code text-[10px] tracking-[0.22em] uppercase text-[#c8a96a] mb-3">05 / Developer Reference</div>
+        <h2 class="font-serif-display text-[36px] md:text-[48px] font-medium leading-[1.06] text-[#f2efe9]">
+          Frequently asked <span class="italic font-normal text-[#e5cfa1]">questions.</span>
+        </h2>
+      </div>
+
+      <div class="border-t hairline reveal">
+        <details class="faq-item border-b hairline py-5" open>
+          <summary class="flex items-center justify-between gap-4 text-[15px] md:text-[16px] font-medium text-[#f2efe9]">
+            <span>How do I import a 47-tile blob autotile into Godot 4 TileMapLayer?</span>
+            <span class="faq-plus font-mono-code text-[18px] text-[#9e9a90] shrink-0">+</span>
+          </summary>
+          <p class="mt-3.5 text-[13.5px] leading-[1.75] text-[#9e9a90] font-light pr-8">
+            Click <strong class="text-[#f2efe9] font-normal">Export .zip</strong> and copy the <code class="font-mono-code text-[#e5cfa1]">assets/</code> and <code class="font-mono-code text-[#e5cfa1]">godot/</code> folders into your Godot 4.3+ project. Open <code class="font-mono-code text-[#e5cfa1]">godot/world_seed.tscn</code> directly — your <code class="font-mono-code text-[#e5cfa1]">TileMapLayer</code> arrives pre-populated with binary <code class="font-mono-code text-[#e5cfa1]">tile_map_data</code>, all 47 terrain peering bits, <code class="font-mono-code text-[#e5cfa1]">CanvasTexture</code> normal maps, chamfered <code class="font-mono-code text-[#e5cfa1]">physics_layer_0</code> colliders, and the Shore SDF Living Water shader.
+          </p>
+        </details>
+
+        <details class="faq-item border-b hairline py-5">
+          <summary class="flex items-center justify-between gap-4 text-[15px] md:text-[16px] font-medium text-[#f2efe9]">
+            <span>Does SpriteTerrain generate 2D physics collision polygons and normal maps automatically?</span>
+            <span class="faq-plus font-mono-code text-[18px] text-[#9e9a90] shrink-0">+</span>
+          </summary>
+          <p class="mt-3.5 text-[13.5px] leading-[1.75] text-[#9e9a90] font-light pr-8">
+            Yes. Every 47-tile synthesis computes a Sobel tangent-space Normal Map Atlas for 2D directional lighting and chamfered 4-to-8 vertex shoreline collision polygons, written natively into Godot <code class="font-mono-code text-[#e5cfa1]">physics_layer_0</code> and Tiled <code class="font-mono-code text-[#e5cfa1]">&lt;objectgroup&gt;</code> blocks.
+          </p>
+        </details>
+
+        <details class="faq-item border-b hairline py-5">
+          <summary class="flex items-center justify-between gap-4 text-[15px] md:text-[16px] font-medium text-[#f2efe9]">
+            <span>Can I turn non-seamless AI or hand-painted textures into seamless tilesets?</span>
+            <span class="faq-plus font-mono-code text-[18px] text-[#9e9a90] shrink-0">+</span>
+          </summary>
+          <p class="mt-3.5 text-[13.5px] leading-[1.75] text-[#9e9a90] font-light pr-8">
+            Yes. In the full Studio, leave <strong class="text-[#f2efe9] font-normal">Auto-Seamless</strong> enabled when dropping any raw image or AI texture. Half-shift cosine diamond feathering removes hard tiling borders automatically, with optional 16-tone pixel palette matching or full <code class="font-mono-code text-[#e5cfa1]">128×128 (HD)</code> hand-painted brushwork.
+          </p>
+        </details>
+
+        <details class="faq-item border-b hairline py-5">
+          <summary class="flex items-center justify-between gap-4 text-[15px] md:text-[16px] font-medium text-[#f2efe9]">
+            <span>How do I connect SpriteTerrain's MCP server to Cursor, Claude Code, or Gemini CLI?</span>
+            <span class="faq-plus font-mono-code text-[18px] text-[#9e9a90] shrink-0">+</span>
+          </summary>
+          <p class="mt-3.5 text-[13.5px] leading-[1.75] text-[#9e9a90] font-light pr-8">
+            Point your MCP client configuration to <code class="font-mono-code text-[#e5cfa1]">node packages/mcp-server/bin/mcp-server.mjs</code>. It runs locally with zero runtime dependencies and exposes <code class="font-mono-code text-[#e5cfa1]">generate_terrain_bundle</code>, <code class="font-mono-code text-[#e5cfa1]">inspect_47_bitmask</code>, and <code class="font-mono-code text-[#e5cfa1]">generate_godot_water_shader</code>.
+          </p>
+        </details>
+
+        <details class="faq-item border-b hairline py-5">
+          <summary class="flex items-center justify-between gap-4 text-[15px] md:text-[16px] font-medium text-[#f2efe9]">
+            <span>Is SpriteTerrain free for commercial Steam and itch.io games?</span>
+            <span class="faq-plus font-mono-code text-[18px] text-[#9e9a90] shrink-0">+</span>
+          </summary>
+          <p class="mt-3.5 text-[13.5px] leading-[1.75] text-[#9e9a90] font-light pr-8">
+            Yes. SpriteTerrain is 100% open-source under the MIT License. Every generated tileset, normal map, Shore SDF shader, and world map can be shipped in commercial Steam, itch.io, mobile, or console games with zero royalties or API subscriptions.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ==================== EDITORIAL FOOTER ==================== -->
+  <footer class="py-12 px-6 md:px-10 border-t hairline">
+    <div class="max-w-[1320px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#65625a]">
+      <div class="flex items-center gap-3">
+        <span class="font-serif-display text-[18px] text-[#f2efe9]">SpriteTerrain</span>
+        <span>·</span>
+        <span>MIT Open-Source Cartography</span>
+      </div>
+      <div class="flex items-center gap-6 font-mono-code text-[11px]">
+        <a href="#stage" class="hover:text-[#f2efe9] transition">Live Stage</a>
+        <a href="#exports" class="hover:text-[#f2efe9] transition">Exports</a>
+        <a href="#stage" class="text-[#c8a96a] hover:text-[#f2efe9] transition">Full Studio →</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastStack" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /* ============================================================================
+       SpriteTerrain v1.0 — Noble Atelier Showcase & Live HD-2D Engine
+       - Real 60 FPS Interactive Pixel-Art World Engine embedded directly in Hero
+       - Live Top-Down, 2:1 Isometric & Side-View switching + live painting
+       - Live 47-Tile Blob Diffuse, Normal Map & Chamfered Collider Atlas Inspector
+       - Complete 1-Click ZIP Export (Godot 4.3 .tscn/.tres/.gdshader, LDtk, Tiled, Unity, RPG Maker)
+    ============================================================================ */
+
+    const BUILTIN_TEX = {
+      grass: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAfH0lEQVR42i262c5mWZKW+ZrZGvbw7W/4B/99jPDIyKQqaVFAAgIhEFNVJUiFhJC4KVp9W60+Q6ih6M6IysiMCA93/6dv3ONay4yDqGuwE3uf56F//n/t1MyMmM0xzcmYYYrC1j+JnGO4y1IlMyCJma46LAsnK0QEg5p5wdWK70+FiKYLxYpdpSlp10CA5yPIHHsTQ+byopOx12GmruXjnIXJCGUhU/gaS9IgFARzhqqxs1KIB97e0HNfmopTVu9oXgDAiVWe+GbrutrNk97dhtu1e7dzX228TgwQALfWjl1KtDzHMrJvTJWYoJnsJOlMywQn1lViihctd+Q+fwtXyAkccfCUE9nI/TOgnBeeMyp2bvbsyIxyhgj1T7b/sSjsz17F25avOz+c0D+TKi8DY6igDgQQiGGwGFiEROiqI9n9q3h8oOGeuSmfD+VP38T+Uj5d1DmLrUXmGHhZaNeFCQsLcrZZgYv71Z/6V2/cp28Mje0vSkJl4tjyONu6YxO7TOgnq2qmoOJJGhsPmBYqDI56KUUWP52giaTC5oVkNVmogXuYy+VgXSfFzLeUqzSVIkKXs+VEeaECU0AVpx5y9+f1V9cxT2yVvtjJ//9DPqbsg1VWXcay28ntSqZRH05zu9VSSByVhZ4+0HDGwx8tw8LahAgGEposrzbUzwpCGUkcaYEVhNrG3l64yELJFWIURd3wMtnxUSWgWoGI9qM9HpQ8QAYCCXGiGu75B6y8V2/MBOLo4YSSAUzy4p9144AxJE9Skj4/qos0J0Tn+94YFoR+/D6RJwnETDmBBD5i/7EMuWy/gPNUkmXD2zo2xI9DaiIZgEWOT+ifIYSqpTKTX1kWNYKRXUV3OCrXur7m2EIVTBAHX5Oq1g37iH6PX9z64rQhXzeUOAvj+GDr4uo1RJl8kdf/uvv4N7p5Zec9prPQKMH7u011tmU6mhZ6OhSpWRy2Ps4TtQ2PH0Q2y5/9/YhK7/+oNkngwHU5n5BmqNOrJpSJuSsgEoe4sV0rVYXTbM7hupJ+sK6V21ZibSkbEYixbSU4EqKu4bamcSrENPQW2bnrPHKunCwTzYO9uJOP32LJcOsiN79pvv67tCAzYxvDr37jL7nsWl6mfHvHUy7VCrtrCmLTokmLb0rk0DR23blvf0xvu8Y56XMhGFeanHpHQy7szApYLDbEnsbF5gxTdJ7dwsekicqqoSrw50e93JOvSZx55v0lv7/zZvbps/oKeUGzxmXWyzPlxVg57Mwqy0zWluGR5Z//l83sluUiwdNwtgzNmU8/Wd+XHAsL2OHwiDqGdKLne6s2SMia3HffZQkkJqlSGqWohhpERAxZ3LgoCYZnEHFO8JGIyYC00JiVIwA69nYcCoxOjwYiV6GfVISGHv1oxwdUHSHQ/mi2yOne8qIkMAY73N2ykuqB5e634f6B0gKOlp09/ASX3eM+rd/o4/cUIkG41eqrX6A/YxyJDGGtSzGp0W7sOOZlzK4ptjBHM0XJ8CYthctUmi3SaIGEInSBOFIonBERAV7IzJyn9ZVUK5iCiQDMxbKh2bDCnFKzksxldUW+g1S43fBx0PebECbnNia7f1mNT279UqzS5Sgw1rjcvEc6yctVzIUPD7ZZBZvw7e9S88rEqUQ4D3aoI80XOKKbW6IUiOjw0WKQHMq4WEoYT2S9ZNLQ0g//vYSWXSAryNBXG98GagJPs4VIKMgKZgDETMQA0ZL1l7f1+SNijYbkasNiaCo+D3ZZVJQ/HjKH2rrXiiz9s5TkDh8IBad7Yxa+LksucHY6pTwwt2g3Wm1hmfNMJcEK7m5dtEDZY5WHIxCo2pgjuLaQx2lvsiFXoyzl7k8orNHvbT6wc5QSLqmAMWdMRfsRMDVVAAaoYhfpq1317bfpw9NUBWTO17UA/PFQgqNptqey1CvIL/9q5aKej0QLfF26WysLvrxq9uel3bH2DNHhTIchXb01cqYjHz8iL1ZXnM2ePul25Refp2SlWLOxJZequNiQia2vIZU6ZwDGPUPR7OArEHCaC4PIaFYjg3iQEBGpAQABYzIbeTRt7+g8lKz0+ankYOksLdi1mjOIIFf/pLnq3IJCoZDTWBs5ksw5c/9My0yvbn3wbpZcd2oGLRRXiC2IoWogGa24VsngI8YDzT27LKGi4JhIVc0yVLkUlGTNms0MZgwyxpiUQABEKE1UFnKBDAgOS7G+FC10vMfmBkI2TTQ/Ug4aTboVpwIz8OmZ/sf/bacfcdP5N+uWluCCnm3ZP9qU9eVbfraFHGKSTe1k8uRUQmFnuRdMPrbqI6a9W5WQemo4WCrdK3z6MX/8PhcQE3Ki4bMI0+YFX+4RZxci1V72vwcWFgdiTGfQifd/tJyw9fyyYybsOpZgCvv6pV/VNBzwq7vmasXhpuionXAqxps73b01In654y/fYpqLwbqGtzvHQeeS5o/OKd2+5sNPGAYVgSpZIRB8Z774YU9Tr5ecEDSX8v4XYcizilUNm8IMLmJa8niy6YyK3FxwOpuvrK6kNucdmUK8uaty8zXpgsbkMhOL1UGWgW5e0fPZzgN2r2xfXW52OPR5d+uyFcDon/6f2zS5ZcLuTueRjJUAGGuiXIp4LD1DqGntciohIlQwkAEMMjIQoNBiRmCBJXIecyrBsUDGpbgAImgCO9KFhjOqDaoKS1InFJmHpSggAoBMQQSDmZkCUAQvBkuLMROxlWLBUy4IDkmhxeTNX9Q5k69tGiwtKDO5SEYWIzYtLWqxQ4iasjWBq9pKZs0UAynUO5HCBCtmDFp69g0M1lQyL5oGcszkrCwEQpmJA9ibU+fMZcosWLK1FTNZTrBRuo6WYqrYBOdYxKM/GE1Sd4AZjHyglIyZiqFMJBCGYlvRbedi4OUkwwnMYAYx5pH7kwUijCEldMLeUaaya/nV2q1rGk5IR5kGMJHCto3DLDFy9KQKHyDe1JBHaivpOhZhKxjGxChvbsLlQEsPduRJrlx80cVpUiaAsRSrWELk/Sejo8SKai8OGI7oWl8HMTUyYiZ59eeVLmyDk9pCp/UWWjD3MlxsKhYragKfLhZrm03HZFcrrmssE00JiZViYQcw1TVtOx5GZCvDZD6QiSkUIHJWVew8nU765oWXgEI2TmRsztGU9HzPIXKpl35SAspC5jAuacla1Ty7omJDD08cmOuO5kVzMg6mpvLut7U5zEVjhQSdT3S+p3IWX1u1KSwwJXNFPLEjVQuOp4Sni2aYMAgwpeMnCx2Pk2bV5cxlkqUYM4lDHmQ60f6gXmi7pS66jw/ZHMokPigIIfD5hLGUlM1HUsPhA80XtFeAkQuoGgSCElxNodHjKWc1NRDADHnxb6rpTJh44hJrSpOOT7h6w9xmJIEimTpH53sajrTa0bRYLvCeQLACU7Qre72Nx95IDIT5xLddMEUXRaLOvVweOJ1o6Itv6Js/LO0OS4/5JDCEWi/PCDW5iubevBB7i42FCqGilLAka2r69Zvw4SmVQqdHVA1Bcb11OvO5N/n1X6w68198Uf34TTZnm2sWTxRV1epStU6SL1p4R9XbF24/ZueJCAQsRX9x4++/N1dbqH7eSmaGSHI6ldhAVeHow+/VkqEQOzQbJo+rKxlPZmS5WJr5eI8lmfNcFsQGukANUH76rL/60jfkj2NRaNPyh2+tTGiuqX9w571VCN21yJf/onvztTz72Rd/PC9VlKvGZ1MljIsm1jSgP9LutU1LWdRMgcQgoJA6S4aUMJqWomZgIQqGaDmrVXZ+Rmzw4p3MRzOxr772QYhN+t7anQn4coA5BtgWdDuT2vpn6OAq9innbkO3rXw6ZWOaJ/Mtmh3SbIVsTBp3msjk+s9W7WsrR5lO5relbbitLBedCmKFMkMzTUcqQfvJUBBNlokJVDd8HtVXcB7pQsMeevaz6XpHyLRkCwFEqFpjZ76WaquOMU3WT7koiGhesLrBfLHgILUpEKJVFb95zcrGkS7JvvuhOM+Pf1QI1RVF4f33FAO//RNeFr3/3uTlX4XjvT0+FGuzKs0z9kNRB8s0HBBaY6fVFsEh1kZEcJBaOVhRW3ccAx4+a3uubr4k7ooUJ62K8XKSsbe4AgAzqlcUA376o1KW6YDYIVYI3i9Zt9caItWBh0cqC/m1ktiUFWLCmE7GBI6IKziCZ/EtnS96+KzOUd2Br66Y29y+KBzKl7t4+Z4vj2xKpUAL8sjThbsGzJYLnAP97TNmZeEf/pe1lVzdcpIS1TXBpwGHz7aYSaUlEQHR0VXHdx2VkZ35unbp4tKZTFRCmc9IipX3nfO3b+hl5y8PfJmgABjE2K15SeXuC77pqjpyUeEKYQUrEEfeg5eeWDhUeH8XLZRwk5y3ktCusLkDOeyuaRcFBm9BC4HgHDGR83bZ2/kDRZH3/8j/9DnNT1JCluTOH0VqXL01ApjpcsHzpXQrefyYlsWaG719S8tAOetqCwYdp9QPdPtSpmTiQGREmJ/Zw73axON3bDMMuao9nFbRmgbX74jEtEDu/iJOF8wD90esd6hqymL+Z/CSTTxAOM2a1WIgsA0XevxOS6L2CqHF6UIa9Wm/yMrMFxcBss4FRBUTiM0LLidLZrsNZ+DSl9ULU9Fl7873FltoAZwl2P0PZZxp7rXxbumRF9DBLUkePpdh0LCzabZhKJehhMnHle0fjYnky//QEPH+IxJ0u+OsmBaD2ZKMmZ2jlAGQCF8Oqpn8CuSsWhGxeeH9H5QbtCtiAGSll35vqPNuGx8/mWuUCc6TAMehuMa2LwEyVTI2X+Hxe7OZuw2pqG/lPOaX12E4GaL6zjjy77+dV1/i9q2YWsm4PLEqlUyh5nG2WEHe/EXtIlUNhQqz2nFvPIXQWmB+/hEmdr2TEOinvyn56IYTXr3kbo1uwyXDe/5qWz88pN1rDk7Gpaw7GS+o1jbn3FWcFQZbZttGcYEOP0nb0q/fhe8/aO1YRPMoqnqz8cbYSEgTZIN5Ku2VMahwuXrHr1/RVWvB8fe/05L5MuZ3X4bnH5UrbVYsb39bm0IcRIiZ+j0vM1ylsUKM0jXcdkiLKaN7QX5lFdHWyfOlgDAnqza22gDGTz/ocGFElUDziNWKXt/647koAEJT8+aKX1z7/WMBcBmIsrVrfPm1+zu/9j99SMxIXGLlBk1r9StHx1mrSCVrDfHM+yH7ii992b0iX1vS/OZFOPcq735bEQFGBgBYZmt25gLGyUJFocLzsSwFIZIafMCk2k+UEyAgoF/KmO1yUI4oWV0gdibMwnS8lDkXAliQFNNiyRRk/QQzIKoS9sdCQs97NaelYEkWAlykYVSIkYBA5wGHUUEUaqobjoGWxaqWz0Mxhbz+d00exAhUuLC+vhU25ESb1vVzmRdjprJQmskHWpIFz94jw0xBDgT2o99eYczl6sYRWRUZZLmAgHXNWSFCYDARKVJSVRMhCOYL6zH0o8XOoCgTw1A3vCghFPEEhRmiw82Kx2TEtIwGkI/IGZsVrxvitCDPfHrAMtE80pzQkJPR+0AgtkxEuNzb4UMpbP/wy3Db0tXaTRcMT9CE6Uw0eDIhkBHYAbDo2AuFgNsdbde8Xrlptrcvw3XrXm/9F1eOEhHTdDHX2vU6TDPmQ7DEcWWa4B2VIssTT488nEEO6w2D6KolP7v776j14gMcIzqS9/+x4qAhIqxs3GNJlp1x0L4USX46oPSQBptXVIphoVbdUyr9Ed1G5rm4iLlKs6kL6M+WZ5pHFLMCFLVjr7Nh/2jjPWdJH5/S16/dlOxzb84jtlYmREfKVFeSKLO3bMhZ05F/9evq7pX7+Dt1axx7AyH1HGqeC9YbMtLLaJfZ5MW/bEgRGgw9bjkSUYmFBTmj6WgqdHpUchZaMOG5t8dnQzAISjEDBNKIPP2k6ypmU1PAyDvy3jJAwsXwxXWVL5hNb7byw4MeFw0B0eL5rE0lL69kHvThlLY3VgqJQx75+Q/Wn3D/g1KNamM/D2+A5pLbHYZZDbAkLCTufR0rii2VmWRl6gpABttFeXwuobPultoNkaEkeEe+hhYLkUJl44V+8dpxZY0LwWPOhRj7B906t7oiR46d9gceLjZRtoGrFoeDiqclQUguB/hgLtj3f0wkkMDClBYjQlzR4SknX67eErHlxVLB23VdB9mPKTKrQcjdf2/y7t83cWO7RmK0flEfcNO482jrTq5aCQFLNnEUHF13zIAIdS2vVzynQo6WBcEcb8pkpfaSFjPFy3fy4XeUElyXl4t8+musX9miVpKks3j2axcnXvqTukDPR3WeibBpY5qoq3i+F9mk3/wmZIeHP5R8FMqemzLOKIWT5qs2LgtTlWLN8vV/akhsXCxlqGJdS77QeUHh0jZcV3z/WY/3DI/GM0CnOX/12pvRp8/FR57P1DQ49eX8DCWYUthaCZZBGvLlI0+f8fXfk8y56qiT8MvfuNNYrjfu8JxWV+wDucpu7iQQpllTKa7W4MJ6rV3D33xXXnd1MR5m9ZVxpYsV52hSdd6oAKTy5t/V04V8RcRkhjRTTrZe05Rx7vXUF4CPP+oy25AtmflAl97OvR4fLK5QgKdHo0LHB0sKEoBAoNd3rFbGT/zqBbmrtIw+OJqONqaSFuk/lmGweSz1Gsw4PkOElkd6ftC4gbSaFv6f/yPVUZAoVSWKU9IQwUQk4MUNoxrj8gS5+9eRC3OwMpMEMgYCcjGCCcOMnLfdrYs1xzWYyAxLRlY0HRWDM1qtKImtrzl2iA2u1+580TdN5WfvrjVF/fTBcgZEE2P/iWjh/Tmv39jTD1hdMQe0qF6/wjjpvLA4crX2g4aGmrUdL9nMmivNA7FTLZQXEnDrw/mSV1ckL/5+h6i+oe//W/GteEeaoGy3nbQVd5VcTqhbVOCPH9Qy1yvAiAWmSFl/+bbqn9A2HMBdQ6zcNtQPdp4LGz1eCoTy6LYvXOE87ykr0zpvXwOTv935ZcLxAbERnekP/19ZvWPmws6cQLzVFY0XVDVfXZEODsLPHyw6Vqdz1pJ5OhOjATlo0Vd/T6otzk86PbP3rMaXSUGU1aasSwEduKrN7G9Ryi7yL2/qb/5n+ukpxYYyl23FmvHxITuhpdgeS7MiJ7p+aUXlfM+luMsDHOiyx5Io3NKcSjEdnosVbt9R22nVUh4pz7RMUKVXX7iavS3CXen3yh71Vr2Hr1WiHfcq7/4qumgA9Y/Q2VYvEFYwRT8rAUWtkAGYk71+K3Fl42TMBGDMpiOPBd2tnfqSi90/KRqbjtyYhE6XRFZs3XqG7h/NO/Z1WV8hz/hiV52G5CvTQSTq0vNpLutbI7LlxIcfkYvVDatgf49GZLQyJ9WF2p1lsxWcr6nAtjckb/6y1kyqVAqVBc2a1IyIzAxM42KbSpwwO1ztaBx1KiBCdEiKSykw6/doVhCHZebxnku0irhrGaCsNu15VbOKSW0whNYgwEwMOX02EH/xRYi1jCm78LOgQX2N2EICaQEpxlykKgyEFsuIaeBgJEKeHVCYGHmm/rOECtt31D9yPQVH6Go5fMSK3fmCmPzlaD8+5ksCE9aOrjtitqsNscc04d1LaSMNe7x/UW0bCtelzOiiGPD0yf76/8H+R2yDu9sES8FXOFP5+GOxyl5/JU85QYiOvPKOzx5eJZoEpAvRJL6Cc7ScXY0ApcqJ5dLc0E9/o59/KgpjM/ja5ilfDlhG1N4tCc9PRbztbqRhx4wfP81WmBgEaEINuYwMsipwTrh5Q5cRw2TbV9Y3w90tnYbS3WBYMhG2r3Xz2qjgxQbv32uai6mtA1e1S6T7yzL/QdK9vfhC9j+VcVHnyQpggBC36hYpM0+z9SUjWlrwxVfhMiRUVkUqmegf/9ctM0om50kLphP7ynywbFbVLMqXPq0pXA6wq+Q8TAGYGoxMs4UgJLRM6oSIkIt5oQLIz81OMQGmkVWxubaxBwezAiFSk3kuIjY9sxHWL/hy1hCt66CJh6U4RwAAEANmZiBGWchFLLMGR5o4mcm7f1/pwmaWBmNvrgKRUHZwWZPNS7nduqtbOZSEmasaRc0U21qoiPM0nEx7ajuAYECIlBOIyBRLTwJBsJw4Nhgv0ETzicQTB3hv2zUvyaqNVZ3lYm1D7crGnoYeTU0G9UEIYqqlGIGnPYcWf3t5hWbyzAyydKE2SrtiBmvGUkq301c3/vAEPfG5xzlriyDJXQ5gBhgpIZLEig6filwkRmm9c8z9idYraTwVNQacwBRdw9tOoqf+mS5Hc8GIwUTzgGm0QOJKpQUtWMCFcLWhl1tuaxrOZgNSImFWtau1wyTekfesRi5AAuTVv604WrOSUNGp13cvnQiyoj+bwSTSVPTT79CfdPfekiqM0kwqNmuek1aNpKCJrD+bgCqRuqFlsVzMVSikMMoT68QuWFxbe0NWaO65P2JarFlRV/PxkmPEAhsnu+54vaa+pzlDWcmbMBkQK9psec5USJfFnIcBxiZ3/6KbT/x0yHUn1ztuIB8+lqxKWWILiAXHh48W12SkvoYZHT5iOlm7JQJcRKwQHRnDR/jKjseSFAARQ4hgJo6Xoj6SiS4DDvdUTuIb1GslBhgKJSEWMoMTXAY7DGoEJphBE04/IW5oGNRMxx7pTLkQC6FAbv9pd/pEXLi/FPL01//vUm8wn5FHJke+tvMD1RsiZ8MJVcXktKoRa4Sa5oQ52arlP30dfrxf0synB6vWxODbKy6J+8FAOO7NBrJKQ7RccPmM7hq+K1Ai5mVR5+h4T+PZ2g2GyYqS90QGGJmhXeHtttmfk2sMRvMJN6uYF9TeVR0k/EntgkGpLFa1UMHNNacRRbQklEKne/SjShDKHFsrCVmBwk+f7E/ey4rkMBrEYsSn35tmtNc8HOT8bDEH13IsdOPCL76qf/+7RF7rFVwk35jBfI6VZ/WlJOpc2HVuzNk5YgEIKduXL93DHw0OoSkSCGRawMrjYuy0LNZee/nqP9fXr/jyCDX9+k9djBCRS6+rnQWi/mTDmeKaibDamQt2eSQUqcmPY9nd0ovGfTgUFZsn+BbtFXJCgQ1j8ZsyTrry/NWv3TPPNLrjsZDRq1uf1MhRP5alqM48nOn6FZac52REsMUZALMMWzJywQwtZuJQFBIhUUsBN/b0ocjX/7EGGQeqdlbVlEGnPpcCAY2jxTWXYr4yYsDgK6srenkr5tRVdlrw3ccC4P4b5Uix4ch8+MmCoze/4CXph+8sFNl9QfORz/dGmxwr2a6oQOdkoaYymRGNZ+pTWRLKjEb8NJEq1R1dTsVVFGtKA80T0r2fs62uqIwohNiQFpNXf14pqFpZ3eDjH61Mkk4W16gaiIZF9fqlBaba8/jEmuE2Ks6GRc3BC8aTMRkHxBXqSEEc13be6/NH8xV11+BGD/f2/KAlZCswpUOvxkChfm/1GkRWb9HUFCuwI3PmW3O15aTbrdQN7j9pPYVXX4FrdeY0qGOezzwcrd2Bq2DbFV5uRBfB4pvKld6lI5s3CmU62DShJr+r490v+MU29Pd8mcwIABGwayQle/k133axckgJEPYdEcMFxICrtctc/Dr7zn75ph4/uXT2qpSzYUHqud9j5UGEAnMRJFayWVYt8sM3WLXy8j0XyThLDO78aKdPUNFQGzMRwMKYRhyH3Nby8H1OC7Uv7e49TQeC2OYOjnFO+XSi21cuKXwkIjDT9Jl8dnc7f/5RaCYORZzXgrbWdYfb9z9rTBoOTCBf4cvXAXWJd5m8FkW7kvVLIo+bl7ytRYtG8loIBueImH2w4WLDZ+aZb9/Lx/t8+s5Ro13rDz94jti+Ms2Qm39TXy5IxXZrUbF+zPXGipXpPpw+arUmkEm0xez+Ox1HpFlr5+YethAOrqg8ftDLyapbm2dczqVfSmXB1zjvnRbTkKczxp6nE1YbqmtbYMEZG5UCcjDGeTEt8ELsMJ7p8zfFCrVbVCvaH5Bhp1PxHRYuqy0KaU3B1WaJjEze/bYWB0986otrsH0BU80ZcBpbev7JbOH1joqZtHQ8lddXbjyCooatuZq/+V9L+6XdfcFWzAz9mdKZiiF0PPQagjoPCdI/uozSNJwylsWgSMVYfk63jIy8l9OT5omqHcRTtSJicqCn36tboVkTFapWViY6P5hbo2V+/GjVFZiAtKBmWbVy/sSS8OuXfjggMjWdxY5dsDUzL7yZXdXzImZR6625QMmn9/8Iv/o7cndr65Y+/43OI45n7Vb8/PvCpLEmLeS9rW9Ks6LzVB7uy/TkwNQEOX3CudfdRtqaP32bp0d5/kiN0qtX9OIlCVto6B/8H7Hsra6523AuqBpmR2b5+Zyvbyn3JG//slFFFWlzSzfX/vmjFfCwqAivtvTqLf/677oP3xdlK06d8Mx5HX3r6NhrVVE29ZkD8X7SUPPY69Vbjo2NY37zMgyzek+WyQe4AGbqn2kaLbTGwdqVXK851pQzjLC6g+8QCevI+4uBsczkK6q3Fmo5Ptr+I7nKfKSpt9s7ev1Sng9FXv9lxYIMDIMuqZjpYjCD1LYknWekRPf3ytGIgUA+/uzt/pbfM9Fltj4pGKEi7yl4pGSxpWlSIhAbEf3cAoGoZHTXELElwweqK3p6znOGr2CG4LGwXXqU/HOUZn0qSW08EwQkIFYWE0+kOFwKHP439X/3b7jYR/QAAAAASUVORK5CYII=",
+      dirt:  "data:image/png;base64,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",
+      water: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAYwUlEQVR42l16y5IdyZHdOR4RmfdRt6qAAtBAN9jsJoekNTkaUTbaaiPTyGxWepnWWuhDtNPPyLTSL0hm0sg4HJEmskn2m0SjAdT7PjMzwo8WkVlVVJl1oavq3ryZHu5+Hu78yX/7L+6aN80//+RHp6vlf/1fv7zd7M0IJ4Ci4q6cs7uCha4bylDk7sXdi7KrFBSvv5GkPsMlQBIkuiDCBAEkAkkTZTHQjCGY0c2WJ4uU4v7QxSYGCyFEM1gwGhks0ACasUA///FH5uUXn/9xlpIJAAyikZt9999//+U3V7eoX4Igh+pPLi3m7dnpKsaA6Zfj6+o3ARABs3D3ZwIE67XGnwEnCLL+AACI0WZNs993ZibV1+nB1cfPcGk1n7+9Xv/h9XkTAjS+JkoCFIJdbDZ///nXQy6BBOn1D9Mttk3a7buSCwmHCNVI10etEW+aJJQy9CIBULi/T0IkAULg+BcSch0tFyUXORCmV9ZgTJGUxGDztgX15vwSZDAbP5k01dsQjOyGPBTvczkMg+SEU4JkgZdXtzfrrbuTgCRJ95GCuyDMl0eQ7g7k7hsATUGnpnu8O0T3pkl3v5Nc0oPLQHDI3X1/6EgGsr4AAlwRrI8sCJv9fjWfffLB8+z+2Z++23V9MtJFMdIGOCB3Z70Neb2S3FNKIVi/PzAlHLrx4Fnv9f48alYBengy2b3hXR5CYo0ICSMggSbXoetrNQg01lcbgFhKcZcZU4qnR4vTxWI5S8eroxDjH775tut6yE3KNSYQVK8qM0vJZO5mKaXu0HWbXYzJQiglP8gE3mVzzX6agTQSLgazlLrDMJ6qxmebSocApXrTNcgU3BAEORxC+Pg//ofnZ4+amHIpyza9vrz6/PX5t+fXp8fLH718b9f1m93B3csYbMhrxstAiHAH0O0OQz+QRPGQkgWDS+7gGOp614Lc5ZK7A0xNSvOZwGHf0WrAYWRNNxKsz0mKMMgY6mfW9DVjsBBPVkfb3eFms+2G/na9CbTW4uHQf/nq7ff/6scfvnh6cb3uh4ECNaaaIEqevRRXLiguiWZy9wDPvdHaxTwPQ85ZcoKQLMbQxKZJzaxZLGYXlzduJnDY7kMINXvujhk2pjgoeE0aeclkiDHM2ubs6CimtNkf4hdfvxacRsKixVoeJOX+2evzw5BzKfc1J0hC7e4kSYZAYxmKpFpNTsrd9/s4a9u2qYiRUgopIhhJAQj2l//kk/X17e8+/fL07LQUz6UggKBchU4FCA4PxhACiGg2a2eiEBhDWG933TCst/togZKN7WC8Qy7aJln4/VffDkNuUkpNczh0972ndhSSwNgySEKqGUPIADB3HUCYSRi87w+HWhWSLt5eHrr+Zz/94cX55b54iMFLoUBBAl2izADVAkAK1jSpSN2hy9IaO4pGBAvmkkuuUiCXAEsh5OKXt5t+GFy+7zqzcLScQ8pDPjk5evreEy8Ox5jitXtMuHWHUjITgVKsuIYCgWbBLMXYztvz1xd//w+//cFPPpL7Ybc3I8Gx7WtsbwBKLkPX7/fd9e1mvdlKCkYDzSjChREHIJpotGjmRbvdoZRSm6CXst3uaiLReHOzOX99TnACWMSULNhYrbXoyBG1SIRA49hHiIpiktpZs7vdXb69/Muf/ZCl5K6HfMJFFfdcisvBEaOW89l8PktNA4eK3N2BIg/H/+7f1P50tJzP2ma/7w6HDqzgDR+JjXeHvha/l+JlAkqvScWUktdSqYhbb398BsjINLbOB4+HEMK7i8v5rP3Jz36YS9lu9yBByRVCmLXNbNYKsEC5XCpD7vuhttqKkpSiu+qbbq7XtcfVm3eH1/fVQzWqKOdC1aYyYizJXIoFW56u1pc3KmIwSgDvSmWEZ44wVp8ChKgU0xeffzM/WcLYtg2CNU1aLOapiZvN7nDocvGKHUN2I2hGAoYpOIhlEOiUTz2M5Q7Mx+8ulxeY8eR0tb3dlT47QQdotakwcHmyXCxnV+c33W4vkgbWkh/rGsT4QBh7vMndhflqdXl+/e71hTWJ0UrOeRhm8zkAd1dxBhMcoAPmLlKikaQkhOW/+teUS14B3F2q3ytbcHlxwkK0Fx88C8b19UZ3RAGQC1Ipvr3ZhhhOnz1umpT7wd0Ra73RaDSj1U8lgwkEFNuUZrMQw269d59S0tV1w3a3m81aCt2hr3BmwTCVtqTiXksmljxllU/Ea2RhkjvA+XwmLymF3e367ZvrMYflIyoY5KzE/PpqfXu7PTpdnDx9dPvuasiZZoRNz4rxUyQLoZml1clqtz0cdgd3WTRUrCSXq+XxanFzszkcuhgr2SlWStMkmE2xU+VX8fHjUxLXN+tSSj9kTtldsepoNYd4e7Nd3xQAEXQCcEoEYaRYmx7EaCb4+mZtIc6Pl+gOucu61wcSdHRyFFLsu0Mpevf6goCFUHGTlSRLXkoeCly1U8oEsci7rrdgpNEAIDUpmMXbm9vFYjZrGhAzdy+eh+zulU9tN/vhMEiwYBRUNF/Ncz8M245m9bBYGTYBwRiMAZGL06O5Ly++fWuVyhACHj9/vDqev/ridR4yYcEquRwljCQKJA/bbne7t2hmVopToBnBXJylEBQBchgyibhZ79a3OxJm1s4aSMOQ3QGoFC/FR7ByQDCrjR4eqHskQCW+Fc6GIb948vS9F09+95svGAKhqgYkb2fNrInBODigwhBASq7iGh8EcLcQLIaRFIy03WGVqmhqYaOgihjpNUr2zXpXGUFl5wSM8MpiUYUMtjcbYWzk9bvGhkkQ7v748cl77z356vNv+q4P8V77Gez1n95uT4/e//j9btfdXq33+75Gc3Zy5MWHQ+eSF3p2FiCLZkxRhAAWVYRRPe0pfFGTjCNlIBworofCPEUKkMPkI6Ufg1qpPqcWL+Hs7PSjj1/+5ref79a71CQBnFhsFSLXl7fb9W65nDer+dHZyebqFkYHhn4oxcdIxTBi0TAolzFU0eSq+QgbkRIpRN8e7jQ0g5kFL5X4g4BIDQVGkLV+a8uiTWEfyTuMFufxex++2O72+33fzluv4oSCKmg6HTEFl25vNyRn8zaC3Wa333YhpRHyqtngIIkmojj6ImPJBaUwRtUADhmBSCHmzYExWJsgIHu2h6YDUOlEQXVBQjAEA5FLrnEYtSUsten45Gi5Wv7pzXmMRhrhE2zJSXmACRiLUkLX5UH+o08+zqV89puv5QI19rfx/MfH8H0PKMwahdqpwGQaim+6iCYwWA25ABTdh1mjtrNgR49Wcu13h9REldKmtuQCY0qxadPx6dF8uej23e8//WIoHpuUhwJyOoMJfQHQIKiIVJEWq/mPf/DBehi++uzVsDsoADCVMecqTnoulJhCcWdtj5WnGDlLkcZRJd57MX9my5AsxTfX64rtXgrI2dF8tphBWh7Nl6slAl99+67b7nMuoUkMAbHKk+l6AqvPJFRlnofy7P2zv/7HP3lzcf2LX/xuGApo6jKtMplK6twrwU1BEIpGFlmP3ggzxv/0n+8MjVGAUyMFG02osUBDCAxGGgCLAdG8ZCMyaU2MMd5dmUbRxuYwGkeVJsDkXkoIYXW6ClK3625udypuhIaCIpTiPlpqLgcAs3u7AqMIoVWapejFCVAkILhGwTV6ZKpM3iwGA6kiBmcI9YwtRKp88Pyxx3R1eQszELDKCUVYrWGOvhOK5I750eLZk0e73eHNq3eecwhRRrkcCslEsRC5qJTxRkpWqK0eo+wjR+JDRBavXXRyCcdzZz2IAEsh0HzIFcZAm3w1OnTy+KRZLt69vayaeOL6KprCUds3QLJto5Htoi3kxZvLYCE05u6SLPDo5GR3vXXP1fMQw8jai3MouLfriEnACqrWIgHHn3/VFl6xPfcDjIbRBIPq8wpmm/X+5mYrIqVkhDWhFIc4m6WYAo1tavq+7/qh8tFh120v1m1IGgm3aKbiadYsVovt1QbSnSmq0ZigCB/7drXs/O40Yq3gez+2/jt6YrAQlH1sZ7xn0RNUE4CFACOIKobSrKkdoutyfVs7SxZ52PWbzaYUrZazOBZhNWvcjMOh/+7r7+iTqVUL2e945Z0BW2X/fZeP8PvGzwfMESSbIAE5I4bRbRmtPsCoyYkYDUMDaN5nAkDoSqmXu10P3IzP3LZt24SzJ2fnby/HeI0HT9cIk/fmtEZJNN6/MKnA8fhrr4/Un3dPksGqT0bAh3yXcPfN3IHtwEAFctFyfNxQ316GAqPZGLRRPgg0Pjk7zUP/6tWbrhsQzHPGGNzx3jjFsEo5ByhRk1YR6NMJ1IuKkduMSKXaQKw6q3AC9ECEidgZQaor6AcEQxtBMITavO69ZUxVLGcwEAYyhKqnX313UacedwJAqgJ2Ki4+RKOH9vZ06zUPXHBHFrJHNIZDRnEsEtxRHQeHAAYiBZgh0jqXSoUDHiWlSCNjeDCpEGUkJNEQ2hTMBHjxMuRqUQczedUpZHENeUxACUYvk+sJGOkOFqCApSjZZAsIXUaZHqMJUY1xPsNQCChQYSKWgrLjUGhChiLZBraxGjujYpNQydfI/OSO2IRmlkouQ87uPokdB1DcKyw4gDYiF+16FaBkSZxFVFJTQx5NKCBQwF2ePhQAMAuwsQAjgiHLsuTORarmeTXnGQwSzBBNyWBEcZqh2lgcWx2NknIuIYblahFS2G0OcpGcpkZj95rNmr7PPqjiMppYbQ0NQduDbg5oApsgY6VkCCYTArHPiISPjqzXWzQAsppXHghX9ZnLiNpENDVByTRNdETKOGHtNJ4p7l5Ws/bZk9Oj5Wy/3pVSRlF0V5yShLPHx7MUJAdIF70adVI0nix4Okd23ww4FPROTbB4cIAK9EAPtTxZiaLISAKJCBHRUtOERSt5vz9AgAPRMPppZmZjB66+vwtR7nr86PTly6dHx0dfffPquz+dx5RglJyMTdv0fe9eaqN59eotx7mWj8JvmnC5C0aezNhlH5y5aBCNcIcRyeDi4Mhe+4eijcamBYPAQ9GhFORSBf+sITlcH3jIWgSkAMi9pNnMmsBgMQZ3HQ6Hn/z0h997/uxmvfnNp19uNlsLwSE5BZh53/VeSp0XTdMdPBgdPqCR03yA0czME5ldxeFQcbqxFMSA1nAoAJCIeQQZsR1Yyd9R8mjyAqAcnCSX0bJiE+OiaRaz1Db7fTf0A+WD1M6aZ6vHXvy3v/vyzfmV5IyBAB2s/03cu9YVpfH/3OVC8bHn3DVKMxUXSIqkgsFAg/VesuOogRnc0RgF64quOoGRx7PK3SZfhHjYGptQDH4Yhj6/9/3np2cn33z+p2HIZkTx45OjP3717W7XtbNEs+r/qcIWDXJUm3TKFEIEg5mr6K6tY8Jzv+csZACdh6KulOJpnlYvn928vfRe2ItwZCEYo4X4L/5lBSneDaXuviquaeyr29utRXvy4knf5W57sBRz8e7QxTSOOu+neQ4LNl/OSi7wMThjhhRXdkB1Zq5SNMqd2ikcgroBfaEDBe7l2feeHJ8db95d55ueWRYDm4Am2EnLRYpk5W6aesV4FHce8sgvSEnn317mPj9/8Xi7Wl7frt398dPHm/W277ONwRYlAD6oTUvP5bA9VCfNJXlx1UkQZG6GmKJL3mcIDIZt731vbUIbmWghvP/hx2W3e/e7V9lhq8ZCGMdJ02g4chwkGu6Mnsr6xl7PETgxurTX725Knz/8i5fLo8ZpwWx/s/aSgVA9s2BsmpRzuXxzacFU7lcWxm5aO1kppXcjGUNsIi3k7YGGcNQyGoMV4KOPX6432+9eX8STWaSNLVnj4Lxq0xD/5m9QR5xjfyWrDW/GSb7VLjpOJWLou+Hdd+c3VxvPRcNw+uQktU3fDe7etGk2bz173w0jCRv19iTM7jYDBBO8eLAQU4opLI4XXc4MpNlwyMfHRz/65OMvPv/Gi5tZNX1GVAl17AoYIlPEVEl1glolGe99fbuX55VzGclgZpurzW0p8+3hex8+e+/Zo/Pz26vz692+LwJ5J5H+f5/mjrBJHppkyYb9oRe6FGQkQnfoVovmr//pJ19/9arvhhijJBkFWXUEJmwnFBkC6gC6Fu1E5VS1YLUVJ1+xxjO2jYqGfWeBab548nj1vedPv/jmu4u3V8O+qxzEx3rg1PY1JWidiHBUeGTeDygOMvugYLPV/IPvPfv5z/7ii8+++cMfvp4dLVyOUbLfbyhMmY9Y8yUtZhKGrpc7aVUY2VQRGA1alSF/+NH7y9Oj3a7brnfzJi6Olinyf//d/724vE0p1o0AZX+o71KbQLqX0g00sxRIQ52MHHqQDNXLsJLzkyen/+yvf3p1u/ny62+bxUwgLZjRGMYxoUD3PAx1VhBniyY1yYx9P8Q4M3LIpZTsQh7yuCQAAfQ8/OSTj2PbXF/eHLpewno9vP7j274bQDZNkqRx/jdaSg6R0kAZZ8v5wZFz5uAqg9cjMZKo3NFz/v733392dvp3v/z0m1dvBaYmuZw0C+Q04YnRYgzKRUI/5DhfzLquP+wzAAsqIo1tbAF5ikXquwFA33Uff/zy7PnZr3752269d9FdVXHHNlbAxzTZmVYkxmQdhk5A2ffLR8cW5t2uc7MH/s84MH/x4Ytm2f76V78vxWOTLEZAdTtiVJsOwbOXMuSKUvNFGwO4mLWatSQPh74fMlxDyQBDDMG5Ws0thpcvnjw6O/31rz/r9j2CWSGtzpdU9zo4bt7clfq4tACOue+uzdW6nTUuNwvNomWw7tDlvgQoBFudra4vrodcZm1zv91Cq17yhEnTupCQi/fbfVydLGu0iqttm2Eou+2+Jr67uzssPHp62qT06f/5w+V3l0arrBspolKdaj2PyyyjGvRRHmpcc6qp0g/7nI2kcdgjNGl5suxCl4u7cPnu6uzsRF2+vFnP2qa6CDb6cJMTLgBYLBenx0dVq8eL69tpUwophLZtHj05npw9ztp0u97cXtx8ffWqDCUt2jIUkXDXrtNQZICZmjCKOLn0wFs9DCpUNFCINlpc42YN85C315v5ydGsSfv9YX+zuyL+6uc/On9z9ZvffZ1SNKvExuvSn4Sj1eLRycql/W5Xh8Hh8b//t8HqTkiUaxjyMOR+GHb7w9np6oc/ePntd+fXF9dmZrHuJVBGmiEGtEHFkYUuVyZVTRoWZ1/UZRCsesjonPYAjRinXubC0A15KLGJqYkhxpTC2emxXPtDV+HUjNWOn8/bk9PV7Xpze3vb5zKUkkuJo4lVNW0wyiUMQ350fPSzjz74H//w6dXlTWwazy4X7kZNFIwqYBvZoHRZh0HFqxGr6rcmU6jCSbhTZgCBdt709ZmNNHN5t9/nHIv893/4oxf/4MWz918++/ZPbyoNiI3Nlouj+Wx9u865xJTusDdWtLU7G1wQtFzMfvbj71+t108eLZ+dHX/75mq72buKfII1x91+n1wwaBakYIKKg1RxlMnU5SShfZyNhxSbEPp9x6nKGQOD9UMOZhbCu8ubxyfLjz54xkrJzBTCzfXN4dC3bfMQ3aNV+VCHkIHWxPms/ej5s1dvLv74+l1KSe65lPdenHV9vry4GYZCQeZ4uLc4UWJkn27a6JAcWTAi2DSZhhdtLtchxbEB3EGeMOa8Gdyvr9f7WQrRJJmF1WLx9OT0yYlen1/BJrMMsGiWapsyUJrP56B9+uU3X/3xjRyHfdd1Q87l6upW7mdPT9t5Y0UcvCJ1ZWyj5uoKst9hNyWrV5ZwZ5ZMOtJLubP8H2ooIw2jOBlK6YaSi3b7/bvzy/efPDo7Pa7C1MhgFoLFXMYaN1Ku7Xp3cnwEsmkjgJLH7M25XF+vayKHNvq+L4c924RAqdpPQrSx+bs0FBmnDQ/CVW15PnC+Hyq/8U+Cu4yiMQSjwYzB7MXjp49Xq/Prm9dX1yFYILy68mB8fnrs8tv9oR+KmeVShlzm81nX9XVfurhXQkFBxSvL4LINQN4dGOsoWwgBkHKpsV8cH3X7Q8kFJk2B57RS6RpNzwdrypKYYpi1jXtdJg5Hq0WbYmu2ms/eXV9f3NyGGIKF7D5rUpOSkfH7zx7/8Mnp15c3//P3X0seg+32ezOePTql9O7y5n7/qq4uyegSyVkTA/O+H7cKBQ11vdghNavFMOQ8ZJNxku4UpgWchx75qMVffvB0sz+kGLsuFy8SNtvdViLsjV2TbJqm5GyBHzw9Ozs+enuzJhSGv/3bi+3++eOTpo3fXd6kFIOZu7wUMzt0fTXeJmjDuFgkyd0lxMBoFXI1OOs8AtzfbuFOPjAdJsGkCrBGM4OZBUo+X85lWG/2Q5/HSrDq8huDhYoGwdq2ffrkUQr2+uL6er3Z7rpo1Ffnl8eL2T96+byU8vZmt++GIBz6YX9399N6lIEPJzmc1mdGzpCoweumotVEwd0eSDXY+WdvHpfylNqYYri6uo3VM55ULqcDq8Ve3D988mg1b3/12TdGphgB/D/xtBB6vBrLhwAAAABJRU5ErkJggg=="
+    };
+
+    const MAP_W = 28, MAP_H = 17, WT = 20, Wpx = MAP_W * WT, Hpx = MAP_H * WT;
+
+    function canonicalizeMask(raw) {
+      let m = raw & (1 | 4 | 16 | 64);
+      if ((m & 1) && (m & 4) && (raw & 2)) m |= 2;
+      if ((m & 16) && (m & 4) && (raw & 8)) m |= 8;
+      if ((m & 16) && (m & 64) && (raw & 32)) m |= 32;
+      if ((m & 1) && (m & 64) && (raw & 128)) m |= 128;
+      return m;
+    }
+    const BLOB_47_MASKS = (() => {
+      const s = new Set(); for (let r = 0; r < 256; r++) s.add(canonicalizeMask(r));
+      return Array.from(s).sort((a, b) => a - b);
+    })();
+    const MASK_TO_IDX = new Map(BLOB_47_MASKS.map((m, i) => [m, i]));
+
+    function makeCanvas(w, h) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.imageSmoothingEnabled = false;
+      return { c, ctx };
+    }
+    function mulberry32(seed) {
+      let a = (seed >>> 0) || 1;
+      return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    }
+    function hash2(x, y, s = 0) {
+      let h = (x * 374761393 + y * 668265263 + s * 1442695041) | 0;
+      h = Math.imul(h ^ (h >>> 13), 1274126177);
+      return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+    }
+    function smoothNoise(x, y, s = 0) {
+      const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+      const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+      return (hash2(ix,iy,s)*(1-u) + hash2(ix+1,iy,s)*u)*(1-v) + (hash2(ix,iy+1,s)*(1-u) + hash2(ix+1,iy+1,s)*u)*v;
+    }
+    function clamp255(v) { return v < 0 ? 0 : (v > 255 ? 255 : v | 0); }
+
+    const WAVE_LUT = (() => {
+      const N = 128, arr = new Float32Array(N * N), perm = new Uint8Array(256), rnd = mulberry32(42026);
+      for (let i = 0; i < 128; i++) perm[i] = i;
+      for (let i = 127; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+      for (let i = 0; i < 128; i++) perm[i + 128] = perm[i];
+      const v2 = (x, y, p) => {
+        const ix = Math.floor(x) % p, iy = Math.floor(y) % p, fx = x - Math.floor(x), fy = y - Math.floor(y);
+        const u = fx*fx*(3-2*fx), v = fy*fy*(3-2*fy);
+        const h = (a, b) => perm[(perm[(a+p)%p] + ((b+p)%p)) & 127] / 127;
+        return (h(ix,iy)*(1-u)+h(ix+1,iy)*u)*(1-v) + (h(ix,iy+1)*(1-u)+h(ix+1,iy+1)*u)*v;
+      };
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        arr[y * N + x] = v2(x/16, y/8, 8)*0.52 + v2(x/8, y/4, 16)*0.33 + v2(x/4, y/2, 32)*0.15;
+      }
+      return arr;
+    })();
+    function sampleWave(x, y) { return WAVE_LUT[(((y | 0) & 127) << 7) | ((x | 0) & 127)]; }
+
+    const app = {
+      proj: 'topdown',
+      biome: 'meadow',
+      tod: 'golden',
+      atlasMode: 'diffuse',
+      exportTab: 'tscn',
+      seed: 73104,
+      grid: new Uint8Array(MAP_W * MAP_H),
+      sideGrid: new Uint8Array(MAP_W * MAP_H),
+      tex: {},
+      topPx: null, basePx: null, dirtPx: null,
+      landRGB: null, refSrc: null, shoreDist: null, northDist: null, waterMask: null, shadowW: null,
+      trees: [], lanterns: [], flowers: [], lilies: [], wRocks: [], sideProps: [],
+      treeSprites: {},
+      atlasCanvas: null, normalCanvas: null,
+      frameImg: null
+    };
+
+    function synthBiomeTex(kind) {
+      const c = makeCanvas(64, 64), id = c.ctx.createImageData(64, 64), d = id.data;
+      const tn = (x, y, s) => (Math.sin((x/64)*6.283*s + Math.cos((y/64)*6.283*s)) * Math.cos((y/64)*6.283*s - Math.sin((x/64)*6.283*s))) * 0.5 + 0.5;
+      for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+        const p = (y*64+x)*4, n1 = tn(x,y,2), n2 = tn(x+17,y+9,4), g = hash2(x,y,kind.charCodeAt(0)*19);
+        let r, gr, b;
+        if (kind === 'snow') { const dr = n1*0.6+n2*0.4; r=206+dr*32; gr=220+dr*28; b=238+dr*16; }
+        else if (kind === 'sand') { const rip = Math.sin(y*0.42 + Math.sin(x*0.19)*2.2)*0.5+0.5; const v=rip*0.55+n2*0.3+g*0.15; r=196+v*42; gr=162+v*36; b=104+v*28; }
+        else if (kind === 'basalt') { const st = (Math.floor(y/8)&1)*8, j = (y%8===0||(x+st)%16===0)?0.62:1; const v=(0.78+n2*0.24+(g-0.5)*0.16)*j; r=68*v; gr=64*v; b=74*v; }
+        else { const cr = n1*0.55+n2*0.45; if (cr>0.58){r=252;gr=186+g*45;b=52;} else if(cr>0.42){r=224;gr=88+g*24;b=24;} else{r=92+g*22;gr=34;b=28;} }
+        d[p]=clamp255(r); d[p+1]=clamp255(gr); d[p+2]=clamp255(b); d[p+3]=255;
+      }
+      c.ctx.putImageData(id, 0, 0); return c.c;
+    }
+
+    function extractPx64(img) {
+      const c = makeCanvas(64, 64); c.ctx.drawImage(img, 0, 0, 64, 64);
+      return c.ctx.getImageData(0, 0, 64, 64).data;
+    }
+
+    function getPal() {
+      if (app.biome === 'lava') return { bed:[148,54,26], shallow:[252,188,62], mid:[228,84,24], deep:[118,28,22], glint:[255,244,168], foam:[255,212,96], caus:[255,168,48] };
+      if (app.biome === 'snow') return { bed:[168,196,214], shallow:[118,212,232], mid:[42,138,178], deep:[18,68,112], glint:[240,252,255], foam:[244,252,255], caus:[178,242,255] };
+      if (app.tod === 'night') return { bed:[72,92,108], shallow:[28,118,138], mid:[14,66,106], deep:[8,28,62], glint:[186,230,253], foam:[168,216,242], caus:[88,198,225] };
+      if (app.tod === 'day') return { bed:[205,190,148], shallow:[58,218,212], mid:[18,152,188], deep:[12,74,128], glint:[255,255,245], foam:[245,253,255], caus:[140,252,240] };
+      return { bed:[194,174,132], shallow:[62,206,198], mid:[20,138,166], deep:[14,62,104], glint:[255,232,168], foam:[244,250,255], caus:[148,245,224] };
+    }
+
+    function shadeCliff(wx, wy, dy, ch) {
+      const band = Math.floor(dy / 3), stag = (band & 1) ? 4 : 0;
+      const bw = 7 + ((hash2(band, 19, 7) * 4) | 0);
+      const vj = ((wx + stag) % bw === 0) && dy > 1 && dy < ch;
+      const hj = (dy === 3 || dy === 6) && hash2(wx >> 1, band, 13) > 0.25;
+      const bt = 0.88 + hash2(Math.floor((wx + stag) / bw), band, 41) * 0.24;
+      const mult = bt * (vj || hj ? 0.62 : 1) * (dy === 1 ? 0.56 : (dy === 2 ? 1.06 : 1)) * (dy >= ch - 1 ? 0.66 : 1);
+      let r = 124, g = 94, b = 70;
+      if (app.biome === 'snow') { r = 96; g = 112; b = 134; }
+      else if (app.biome === 'desert') { r = 166; g = 114; b = 72; }
+      else if (app.biome === 'lava') { r = 54; g = 48; b = 56; }
+      return [clamp255(r * mult), clamp255(g * mult), clamp255(b * mult)];
+    }
+
+    // ---------- Hand-Crafted Botanical Pixel Trees ----------
+    const TREE_PALS = {
+      oak:    { out:[22,42,24],  shd:[36,68,32],  mid:[62,108,42], lit:[102,152,56], hi:[158,196,88], trunk:[58,39,26], bark:[92,64,42] },
+      pine:   { out:[16,34,32],  shd:[26,56,48],  mid:[42,88,68],  lit:[70,126,90],  hi:[118,170,122], trunk:[64,38,28], bark:[98,60,42] },
+      sakura: { out:[74,28,50],  shd:[134,54,88], mid:[204,102,138],lit:[240,156,184],hi:[254,220,234], trunk:[54,36,42], bark:[86,60,68] },
+      maple:  { out:[64,24,18],  shd:[124,42,24], mid:[186,74,30], lit:[228,128,44], hi:[250,194,88], trunk:[58,34,24], bark:[94,58,40] }
+    };
+    function buildTreeSprite(sp, v) {
+      const W = 32, H = 38, { c, ctx } = makeCanvas(W, H), img = ctx.createImageData(W, H), d = img.data;
+      const pal = TREE_PALS[sp] || TREE_PALS.oak, seed = (v * 97 + sp.charCodeAt(0) * 31) & 1023, cx = 16, baseY = 34;
+      const setPx = (x, y, rgb) => { if (x>=0&&x<W&&y>=0&&y<H){ const i=(y*W+x)*4; d[i]=rgb[0]; d[i+1]=rgb[1]; d[i+2]=rgb[2]; d[i+3]=255; } };
+      const tH = sp === 'pine' ? 7 : 10, tW = sp === 'oak' ? 5 : 4;
+      for (let dy = 0; dy < tH; dy++) {
+        const y = baseY - dy, fl = dy <= 1 ? (2 - dy) : 0, hw = (tW >> 1) + fl;
+        for (let dx = -hw; dx <= hw; dx++) {
+          setPx(cx + dx, y, Math.abs(dx) === hw ? [pal.trunk[0]*0.68|0, pal.trunk[1]*0.68|0, pal.trunk[2]*0.68|0] : (dx > 0 ? pal.bark : pal.trunk));
+        }
+      }
+      const occ = new Uint8Array(W*H), elev = new Float32Array(W*H), nxA = new Float32Array(W*H), nyA = new Float32Array(W*H);
+      const puff = (px, py, rx, ry, zb) => {
+        for (let y = Math.floor(py-ry-2); y <= Math.ceil(py+ry+2); y++) if (y>0&&y<H-2)
+        for (let x = Math.floor(px-rx-2); x <= Math.ceil(px+rx+2); x++) if (x>0&&x<W-2) {
+          const nx=(x-px)/rx, ny=(y-py)/ry, rag=(hash2(x>>1,y>>1,seed+17)-0.5)*0.28+(hash2(x,y,seed+53)-0.5)*0.16;
+          if (nx*nx+ny*ny+rag <= 1) {
+            const i=y*W+x, z=Math.sqrt(Math.max(0,1-Math.min(1,nx*nx+ny*ny)))+zb;
+            if (!occ[i]||z>elev[i]){ occ[i]=1; elev[i]=z; nxA[i]=nx; nyA[i]=ny; }
+          }
+        }
+      };
+      if (sp === 'pine') {
+        [{y:26,w:9.5,h:4.5,z:0.25},{y:21,w:8.2,h:4.4,z:0.5},{y:15,w:6.4,h:4.2,z:0.75},{y:10,w:4.4,h:4,z:0.95},{y:6,w:2.3,h:3.2,z:1.15}].forEach(t => {
+          for (let y=Math.floor(t.y-t.h); y<=Math.ceil(t.y+t.h*0.6); y++) if (y>0&&y<H-2) {
+            const prog=(y-(t.y-t.h))/(t.h*1.6), hs=t.w*Math.max(0.12,prog);
+            for (let x=Math.floor(cx-hs-1); x<=Math.ceil(cx+hs+1); x++) if (x>0&&x<W-2) {
+              const dx=(x-cx)/Math.max(1,hs);
+              if (Math.abs(dx) <= 1 + Math.sin(x*1.45+seed)*0.18) {
+                const i=y*W+x, z=(1-Math.abs(dx)*0.65)+t.z-prog*0.35;
+                if (!occ[i]||z>elev[i]){ occ[i]=1; elev[i]=z; nxA[i]=dx*0.8; nyA[i]=(prog-0.5)*0.9; }
+              }
+            }
+          }
+        });
+      } else {
+        const dir = v % 2 === 0 ? 1 : -1;
+        puff(cx-6, 21, 5.8, 4.4, 0.3); puff(cx+6, 21, 5.8, 4.4, 0.3); puff(cx, 22, 7, 4.6, 0.42);
+        puff(cx-4*dir, 15, 6.4, 4.8, 0.72); puff(cx+4*dir, 16, 6.2, 4.6, 0.70); puff(cx+dir, 11, 6, 4.6, 0.96);
+      }
+      for (let y=1; y<H-1; y++) for (let x=1; x<W-1; x++) {
+        const i=y*W+x; if (!occ[i]) continue;
+        const out = !occ[i-1]||!occ[i+1]||!occ[i-W]||!occ[i+W];
+        const sh = nxA[i]*0.52 + (-nyA[i])*0.55 + (elev[i]-0.65)*0.55 + (hash2(x>>1,y>>1,seed+101)-0.5)*0.38;
+        setPx(x, y, out ? (sh>0.32?pal.shd:pal.out) : (sh>0.56?pal.hi:sh>0.22?pal.lit:sh>-0.14?pal.mid:sh>-0.45?pal.shd:pal.out));
+      }
+      ctx.putImageData(img, 0, 0); return c;
+    }
+
+    function drawPixDisc(ctx, cx, cy, r) {
+      const ri = Math.round(r), r2 = r * r;
+      for (let dy = -ri; dy <= ri; dy++) {
+        const sp = Math.floor(Math.sqrt(Math.max(0, r2 - dy * dy)));
+        ctx.fillRect(Math.round(cx - sp), Math.round(cy + dy), sp * 2 + 1, 1);
+      }
+    }
+
+    function getCellMask(x, y) {
+      const isT = (cx, cy) => (cx<0||cy<0||cx>=MAP_W||cy>=MAP_H) ? true : app.grid[cy*MAP_W+cx] === 1;
+      let r = 0;
+      if (isT(x,y-1)) r|=1; if (isT(x+1,y-1)) r|=2; if (isT(x+1,y)) r|=4; if (isT(x+1,y+1)) r|=8;
+      if (isT(x,y+1)) r|=16; if (isT(x-1,y+1)) r|=32; if (isT(x-1,y)) r|=64; if (isT(x-1,y-1)) r|=128;
+      return canonicalizeMask(r);
+    }
+
+    function getTileCollisionPoly(mask, T) {
+      if (mask === 255) return null;
+      const b = Math.round(T * 0.2), ch = Math.max(2, Math.round(b * 0.55));
+      const hN=!!(mask&1), hE=!!(mask&4), hS=!!(mask&16), hW=!!(mask&64);
+      const x0=hW?0:b, x1=hE?T:T-b, y0=hN?0:b, y1=hS?T:T-b, pts=[];
+      if (!hN&&!hW) pts.push([x0,y0+ch],[x0+ch,y0]); else pts.push([x0,y0]);
+      if (!hN&&!hE) pts.push([x1-ch,y0],[x1,y0+ch]); else pts.push([x1,y0]);
+      if (!hS&&!hE) pts.push([x1,y1-ch],[x1-ch,y1]); else pts.push([x1,y1]);
+      if (!hS&&!hW) pts.push([x0+ch,y1],[x0,y1-ch]); else pts.push([x0,y1]);
+      return pts;
+    }
+
+    function generateWorld(seed) {
+      app.seed = seed;
+      const rand = mulberry32(seed), g = new Uint8Array(MAP_W * MAP_H), perm = new Uint8Array(512);
+      for (let i=0;i<256;i++) perm[i]=i;
+      for (let i=255;i>0;i--){ const j=Math.floor(rand()*(i+1)); [perm[i],perm[j]]=[perm[j],perm[i]]; }
+      for (let i=0;i<256;i++) perm[i+256]=perm[i];
+      const n2=(x,y)=>{ const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),h=(a,b)=>perm[(perm[a&255]+(b&255))&255]/255; return (h(ix,iy)*(1-u)+h(ix+1,iy)*u)*(1-v)+(h(ix,iy+1)*(1-u)+h(ix+1,iy+1)*u)*v; };
+      for (let y=0;y<MAP_H;y++) for (let x=0;x<MAP_W;x++) g[y*MAP_W+x] = (n2(x/5.4,y/5.4)*0.65+n2(x/2.7,y/2.7)*0.35)>0.45 ? 1 : 0;
+      let ry = Math.floor(MAP_H*0.54);
+      for (let x=0;x<MAP_W;x++){
+        if (rand()<0.42) ry = Math.max(3, Math.min(MAP_H-4, ry+(rand()<0.5?-1:1)));
+        const hw = (x>MAP_W*0.35&&x<MAP_W*0.65)?2:1;
+        for (let dy=-hw;dy<=hw;dy++) if (ry+dy>=1&&ry+dy<MAP_H-1) g[(ry+dy)*MAP_W+x]=0;
+      }
+      // Remove isolated tiny puddles
+      const vis = new Uint8Array(MAP_W*MAP_H);
+      for (let i=0;i<MAP_W*MAP_H;i++){
+        if (g[i]!==0||vis[i]) continue;
+        const comp=[i], q=[i]; vis[i]=1;
+        while(q.length){ const cur=q.pop(), cx=cur%MAP_W, cy=(cur/MAP_W)|0;
+          for (const [nx,ny] of [[cx-1,cy],[cx+1,cy],[cx,cy-1],[cx,cy+1]]) if(nx>=0&&ny>=0&&nx<MAP_W&&ny<MAP_H){ const ni=ny*MAP_W+nx; if(g[ni]===0&&!vis[ni]){ vis[ni]=1; comp.push(ni); q.push(ni); } }
+        }
+        if (comp.length < 14) comp.forEach(idx => g[idx]=1);
+      }
+      app.grid = g;
+
+      // Side-view cross-section
+      const sg = new Uint8Array(MAP_W*MAP_H), wl = Math.round(MAP_H*0.74);
+      for (let x=0;x<MAP_W;x++){
+        let sy = Math.round(MAP_H*0.56 + Math.sin((x/MAP_W)*9.5+(seed%7))*1.8 + Math.cos((x/MAP_W)*4.8)*1.1);
+        if (x>=8&&x<=14) sy = Math.max(sy, wl + Math.max(1, Math.round(Math.sin(((x-8)/6)*Math.PI)*2.4)));
+        if (x>=19&&x<=26) sy = Math.min(sy, Math.round(MAP_H*0.48));
+        for (let y=sy;y<MAP_H;y++) sg[y*MAP_W+x]=1;
+        for (let y=wl;y<sy;y++) sg[y*MAP_W+x]=2;
+      }
+      for (let x=2;x<=7;x++){ sg[4*MAP_W+x]=1; if(x>2&&x<7) sg[5*MAP_W+x]=1; }
+      for (let y=12;y<=14;y++) for (let x=19;x<=23;x++) if(!(y===12&&(x===19||x===23))) sg[y*MAP_W+x]=0;
+      app.sideGrid = sg;
+
+      document.getElementById('heroSeedBadge').textContent = `SEED #${seed}`;
+      rebuildWorld();
+      synthesizeAtlas();
+      refreshExports();
+    }
+
+    function rebuildWorld() {
+      const topImg = app.biome==='snow'?app.tex.snow : app.biome==='desert'?app.tex.sand : app.biome==='lava'?app.tex.basalt : app.tex.grass;
+      const baseImg = app.biome==='lava'?app.tex.lava : app.tex.water;
+      app.topPx = extractPx64(topImg); app.basePx = extractPx64(baseImg); app.dirtPx = extractPx64(app.tex.dirt);
+
+      const N = Wpx * Hpx, rawF = new Float32Array(N), tmpF = new Float32Array(N), smF = new Float32Array(N);
+      for (let y=0;y<Hpx;y++) for (let x=0;x<Wpx;x++) rawF[y*Wpx+x] = app.grid[Math.min(MAP_H-1,y/WT|0)*MAP_W + Math.min(MAP_W-1,x/WT|0)];
+      const blur = (inp, out, rad) => {
+        const inv = 1/(rad*2+1);
+        for (let y=0;y<Hpx;y++){ const r=y*Wpx; let s=0; for(let k=-rad;k<=rad;k++) s+=inp[r+Math.max(0,Math.min(Wpx-1,k))];
+          for(let x=0;x<Wpx;x++){ tmpF[r+x]=s*inv; s+=inp[r+Math.min(Wpx-1,x+rad+1)]-inp[r+Math.max(0,x-rad)]; } }
+        for (let x=0;x<Wpx;x++){ let s=0; for(let k=-rad;k<=rad;k++) s+=tmpF[Math.max(0,Math.min(Hpx-1,k))*Wpx+x];
+          for(let y=0;y<Hpx;y++){ out[y*Wpx+x]=s*inv; s+=tmpF[Math.min(Hpx-1,y+rad+1)*Wpx+x]-tmpF[Math.max(0,y-rad)*Wpx+x]; } }
+      };
+      blur(rawF, smF, 9); blur(smF, rawF, 8);
+
+      const inside = new Uint8Array(N), solid = new Uint8Array(N), wMask = new Uint8Array(N);
+      const inD = new Float32Array(N), shD = new Float32Array(N), bBlend = new Float32Array(N), shW = new Float32Array(N);
+      const landRGB = new Uint8ClampedArray(N*4);
+
+      for (let y=0;y<Hpx;y++) for (let x=0;x<Wpx;x++){
+        const i=y*Wpx+x, w=(smoothNoise(x*0.042,y*0.042,app.seed&511)-0.5)*0.19;
+        if (rawF[i]+w >= 0.48) inside[i]=1;
+      }
+      // Chamfer inland distance
+      const INF=999; for(let i=0;i<N;i++) inD[i]=inside[i]?INF:0;
+      for(let y=0;y<Hpx;y++) for(let x=0;x<Wpx;x++){ const i=y*Wpx+x; let d=inD[i]; if(!d) continue;
+        if(x>0) d=Math.min(d,inD[i-1]+1); if(y>0){ d=Math.min(d,inD[i-Wpx]+1); if(x>0) d=Math.min(d,inD[i-Wpx-1]+1.414); if(x+1<Wpx) d=Math.min(d,inD[i-Wpx+1]+1.414); } inD[i]=d; }
+      for(let y=Hpx-1;y>=0;y--) for(let x=Wpx-1;x>=0;x--){ const i=y*Wpx+x; let d=inD[i]; if(!d) continue;
+        if(x+1<Wpx) d=Math.min(d,inD[i+1]+1); if(y+1<Hpx){ d=Math.min(d,inD[i+Wpx]+1); if(x>0) d=Math.min(d,inD[i+Wpx-1]+1.414); if(x+1<Wpx) d=Math.min(d,inD[i+Wpx+1]+1.414); } inD[i]=d; }
+
+      const cliffH = 7;
+      for (let y=0;y<Hpx;y++) for (let x=0;x<Wpx;x++){
+        const i=y*Wpx+x; if (!inside[i]) continue;
+        const bn = smoothNoise(x*0.018,y*0.018,(app.seed+13)&511);
+        const raw = Math.max(0, Math.min(1, (bn - 0.38)/0.36));
+        bBlend[i] = app.biome==='meadow' ? raw*raw*(3-2*raw) : 0;
+      }
+
+      const pathMask = new Uint8Array(N), phaseP = (app.seed%100)*0.06;
+      for (let y=0;y<Hpx;y++) for (let x=0;x<Wpx;x++){
+        const i=y*Wpx+x, p=i*4;
+        if (inside[i]){
+          solid[i]=1;
+          const tp = (((y&63)*64)+(x&63))*4, dIn = inD[i];
+          const macro = (smoothNoise(x*0.03,y*0.03,app.seed&255)-0.5)*0.24;
+          let r=app.topPx[tp]*(1+macro*0.9), g=app.topPx[tp+1]*(1+macro*0.5), b=app.topPx[tp+2]*(1-macro*0.4);
+          const bK = bBlend[i];
+          if (bK>0.05 && dIn<7.2){
+            const sK = Math.max(0, Math.min(1, (6 - dIn)/2.4))*bK;
+            const peb = 0.9+hash2(x,y,43)*0.2, wet = dIn<2?0.82:1;
+            r=r*(1-sK)+216*peb*wet*sK; g=g*(1-sK)+192*peb*wet*sK; b=b*(1-sK)+142*peb*wet*sK;
+          }
+          if (app.biome==='meadow' && dIn>11.5){
+            const tY = Hpx*0.26 + Math.sin(x*0.013+phaseP)*26 + Math.cos(x*0.027-phaseP)*11;
+            const dist = Math.abs(y - tY + (smoothNoise(x*0.11,y*0.11,19)-0.5)*3.6);
+            if (dist < 4.5){
+              pathMask[i]=1;
+              const pk = Math.max(0, Math.min(1, (4.5-dist)/2.2)) * Math.min(1, (dIn-11.5)/6);
+              const m = pk * 0.85 * (pk<0.55 && hash2(x,y,193)>0.58 ? 0.25 : 1);
+              r=r*(1-m)+app.dirtPx[tp]*1.1*m; g=g*(1-m)+app.dirtPx[tp+1]*1.04*m; b=b*(1-m)+app.dirtPx[tp+2]*0.95*m;
+            }
+          }
+          if (dIn < 1.15 && bK < 0.45){ r*=0.62; g*=0.70; b*=0.66; }
+          landRGB[p]=clamp255(r); landRGB[p+1]=clamp255(g); landRGB[p+2]=clamp255(b); landRGB[p+3]=255;
+        } else {
+          let cDy=0, lH=cliffH;
+          for (let dy=1;dy<=cliffH;dy++){ const ny=y-dy; if(ny>=0&&inside[ny*Wpx+x]){ lH=Math.round(cliffH*(1-bBlend[ny*Wpx+x])); if(dy<=lH) cDy=dy; break; } }
+          if (cDy>0){
+            solid[i]=1;
+            if (cDy===1 && app.biome==='meadow' && hash2(x,y,77)>0.48){
+              const tp=((y&63)*64+(x&63))*4; landRGB[p]=app.topPx[tp]*0.72; landRGB[p+1]=app.topPx[tp+1]*0.8; landRGB[p+2]=app.topPx[tp+2]*0.66; landRGB[p+3]=255;
+            } else {
+              const [cr,cg,cb] = shadeCliff(x,y,cDy,Math.max(1,lH)); landRGB[p]=cr; landRGB[p+1]=cg; landRGB[p+2]=cb; landRGB[p+3]=255;
+            }
+          } else { wMask[i]=1; }
+        }
+      }
+
+      // Shore distance + vertical north distance
+      for(let i=0;i<N;i++) shD[i]=solid[i]?0:INF;
+      for(let y=0;y<Hpx;y++) for(let x=0;x<Wpx;x++){ const i=y*Wpx+x; let d=shD[i]; if(!d) continue;
+        if(x>0) d=Math.min(d,shD[i-1]+1); if(y>0){ d=Math.min(d,shD[i-Wpx]+1); if(x>0) d=Math.min(d,shD[i-Wpx-1]+1.414); if(x+1<Wpx) d=Math.min(d,shD[i-Wpx+1]+1.414); } shD[i]=d; }
+      for(let y=Hpx-1;y>=0;y--) for(let x=Wpx-1;x>=0;x--){ const i=y*Wpx+x; let d=shD[i]; if(!d) continue;
+        if(x+1<Wpx) d=Math.min(d,shD[i+1]+1); if(y+1<Hpx){ d=Math.min(d,shD[i+Wpx]+1); if(x>0) d=Math.min(d,shD[i+Wpx-1]+1.414); if(x+1<Wpx) d=Math.min(d,shD[i+Wpx+1]+1.414); } shD[i]=d; }
+
+      const nD = new Uint16Array(N);
+      for(let x=0;x<Wpx;x++){ let dn=999; for(let y=0;y<Hpx;y++){ const i=y*Wpx+x; dn=solid[i]?0:Math.min(999,dn+1); nD[i]=dn; } }
+
+      // Cast shadow on water
+      for(let y=0;y<Hpx;y++) for(let x=0;x<Wpx;x++){
+        const i=y*Wpx+x; if(!wMask[i]) continue;
+        for(let s=1;s<=10;s+=2){ const sx=Math.round(x-0.82*s), sy=Math.round(y-0.57*s); if(sx>=0&&sy>=0&&inside[sy*Wpx+sx]&&bBlend[sy*Wpx+sx]<0.5){ shW[i]=1-s/13; break; } }
+      }
+
+      // Deterministic flora & landmarks
+      const rand = mulberry32(app.seed ^ 0x5f3759df);
+      const trees=[], lanterns=[], flowers=[], lilies=[];
+      const spPool = app.biome==='snow'?['pine']: app.biome==='lava'?['maple']: ['oak','pine','sakura','maple'];
+      for (let i=0;i<160;i++){
+        const x=16+Math.floor(rand()*(Wpx-32)), y=18+Math.floor(rand()*(Hpx-28));
+        if (!inside[y*Wpx+x] || inD[y*Wpx+x]<11 || bBlend[y*Wpx+x]>0.25 || pathMask[y*Wpx+x]) continue;
+        if (trees.some(t=>Math.hypot(t.x-x,t.y-y)<30)) continue;
+        trees.push({ x, y, sp: spPool[Math.floor(rand()*spPool.length)], v: Math.floor(rand()*2), ph: rand()*6.28 });
+        if (trees.length>=18) break;
+      }
+      trees.sort((a,b)=>a.y-b.y);
+      for (let i=0;i<240;i++){
+        const x=14+Math.floor(rand()*(Wpx-28)), y=14+Math.floor(rand()*(Hpx-28));
+        if (!inside[y*Wpx+x]||pathMask[y*Wpx+x]) continue;
+        if (pathMask[Math.min(Hpx-1,y+5)*Wpx+x]||pathMask[Math.max(0,y-5)*Wpx+x]){
+          if (lanterns.some(l=>Math.hypot(l.x-x,l.y-y)<90)) continue;
+          lanterns.push({ x, y, ph: rand()*6.28 }); if(lanterns.length>=4) break;
+        }
+      }
+      if (app.biome==='meadow'){
+        for (let i=0;i<160;i++){
+          const x=10+Math.floor(rand()*(Wpx-20)), y=10+Math.floor(rand()*(Hpx-20));
+          if (inside[y*Wpx+x]&&inD[y*Wpx+x]>5&&!pathMask[y*Wpx+x]) flowers.push({x,y,c:['#f8fafc','#fde047','#a78bfa','#fb7185'][Math.floor(rand()*4)],ph:rand()*6.28});
+          if (flowers.length>=42) break;
+        }
+        for (let i=0;i<160;i++){
+          const x=14+Math.floor(rand()*(Wpx-28)), y=14+Math.floor(rand()*(Hpx-28));
+          const d=shD[y*Wpx+x]; if(d>=4.5&&d<=11&&!lilies.some(l=>Math.hypot(l.x-x,l.y-y)<46)) lilies.push({x,y,ph:rand()*6.28});
+          if(lilies.length>=5) break;
+        }
+      }
+
+      // Bake reflection source
+      const rc = makeCanvas(Wpx, Hpx), ri = rc.ctx.createImageData(Wpx, Hpx); ri.data.set(landRGB); rc.ctx.putImageData(ri, 0, 0);
+      trees.forEach(t => rc.ctx.drawImage(app.treeSprites[t.sp][t.v], t.x-16, t.y-34));
+
+      app.landRGB=landRGB; app.refSrc=rc.ctx.getImageData(0,0,Wpx,Hpx).data;
+      app.shoreDist=shD; app.northDist=nD; app.waterMask=wMask; app.shadowW=shW;
+      app.trees=trees; app.lanterns=lanterns; app.flowers=flowers; app.lilies=lilies;
+    }
+
+    // ---------- Synthesize Live 47-Tile Diffuse & Normal Atlas ----------
+    function synthesizeAtlas() {
+      const T = 32, cols = 12, rows = 4, B = 6;
+      const aC = makeCanvas(cols*T, rows*T), nC = makeCanvas(cols*T, rows*T);
+      const topImg = app.biome==='snow'?app.tex.snow : app.biome==='desert'?app.tex.sand : app.biome==='lava'?app.tex.basalt : app.tex.grass;
+      const baseImg = app.biome==='lava'?app.tex.lava : app.tex.water;
+      const tC = makeCanvas(T,T); tC.ctx.drawImage(topImg,0,0,T,T); const tD = tC.ctx.getImageData(0,0,T,T).data;
+      const bC = makeCanvas(T,T); bC.ctx.drawImage(baseImg,0,0,T,T); const bD = bC.ctx.getImageData(0,0,T,T).data;
+      const pal = getPal();
+
+      BLOB_47_MASKS.forEach((mask, idx) => {
+        const hN=!!(mask&1),hNE=!!(mask&2),hE=!!(mask&4),hSE=!!(mask&8),hS=!!(mask&16),hSW=!!(mask&32),hW=!!(mask&64),hNW=!!(mask&128);
+        const inside = new Uint8Array(T*T), dist = new Float32Array(T*T), hF = new Float32Array(T*T);
+        for (let y=0;y<T;y++) for (let x=0;x<T;x++){
+          const tB=hN?-99:B, bB=hS?99:T-1-B-3, lB=hW?-99:B, rB=hE?99:T-1-B;
+          let d = Math.min(y-tB, bB-y, x-lB, rB-x), rO=B*0.85, rI=B*1.15;
+          if(!hN&&!hW&&x<lB+rO&&y<tB+rO) d=Math.min(d,rO-Math.hypot(lB+rO-x,tB+rO-y));
+          if(!hN&&!hE&&x>rB-rO&&y<tB+rO) d=Math.min(d,rO-Math.hypot(x-(rB-rO),tB+rO-y));
+          if(!hS&&!hW&&x<lB+rO&&y>bB-rO) d=Math.min(d,rO-Math.hypot(lB+rO-x,y-(bB-rO)));
+          if(!hS&&!hE&&x>rB-rO&&y>bB-rO) d=Math.min(d,rO-Math.hypot(x-(rB-rO),y-(bB-rO)));
+          if(hN&&hW&&!hNW) d=Math.min(d,Math.hypot(x,y)-rI);
+          if(hN&&hE&&!hNE) d=Math.min(d,Math.hypot(T-1-x,y)-rI);
+          if(hS&&hW&&!hSW) d=Math.min(d,Math.hypot(x,T-1-y)-rI);
+          if(hS&&hE&&!hSE) d=Math.min(d,Math.hypot(T-1-x,T-1-y)-rI);
+          const k=y*T+x; dist[k]=d; inside[k]=d>=0?1:0; hF[k]=d>=0?(0.72+Math.min(0.28,d/8*0.28)):0.1;
+        }
+        const img = aC.ctx.createImageData(T,T), out = img.data;
+        const nImg = nC.ctx.createImageData(T,T), nd = nImg.data;
+        const sh=(x,y)=>hF[Math.max(0,Math.min(T-1,y))*T+Math.max(0,Math.min(T-1,x))];
+        for (let y=0;y<T;y++) for (let x=0;x<T;x++){
+          const k=y*T+x, p=k*4, d=dist[k];
+          const gx=sh(x+1,y)-sh(x-1,y), gy=sh(x,y+1)-sh(x,y-1), len=Math.hypot(-gx*3.4,-gy*3.4,1)||1;
+          nd[p]=((-gx*3.4/len*0.5+0.5)*255)|0; nd[p+1]=((-gy*3.4/len*0.5+0.5)*255)|0; nd[p+2]=((1/len*0.5+0.5)*255)|0; nd[p+3]=255;
+          if (inside[k]){
+            const lit = d<1.2?0.62:1.0; out[p]=tD[p]*lit; out[p+1]=tD[p+1]*lit; out[p+2]=tD[p+2]*lit; out[p+3]=255;
+          } else {
+            let cDy=0; for(let dy=1;dy<=7;dy++) if(y-dy>=0&&inside[(y-dy)*T+x]){ cDy=dy; break; }
+            if (cDy>0){ const [cr,cg,cb]=shadeCliff(x+idx*5,y,cDy,7); out[p]=cr; out[p+1]=cg; out[p+2]=cb; out[p+3]=255; }
+            else {
+              const sd=Math.max(0,-d), fm=sd<2?0.55:0;
+              out[p]=bD[p]*(1-fm)+pal.foam[0]*fm; out[p+1]=bD[p+1]*(1-fm)+pal.foam[1]*fm; out[p+2]=bD[p+2]*(1-fm)+pal.foam[2]*fm; out[p+3]=255;
+            }
+          }
+        }
+        aC.ctx.putImageData(img,(idx%12)*T,Math.floor(idx/12)*T);
+        nC.ctx.putImageData(nImg,(idx%12)*T,Math.floor(idx/12)*T);
+      });
+      aC.ctx.drawImage(bC.c, 11*T, 3*T);
+      nC.ctx.fillStyle='#8080ff'; nC.ctx.fillRect(11*T, 3*T, T, T);
+      app.atlasCanvas = aC.c; app.normalCanvas = nC.c;
+      drawAtlasPreview();
+    }
+
+    function drawAtlasPreview() {
+      const c = document.getElementById('atlasPreviewCanvas'), ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(app.atlasMode === 'normal' ? app.normalCanvas : app.atlasCanvas, 0, 0, c.width, c.height);
+      ctx.strokeStyle = 'rgba(242,239,233,0.12)'; ctx.lineWidth = 1;
+      for (let x=0;x<=12;x++){ ctx.beginPath(); ctx.moveTo(x*64+0.5,0); ctx.lineTo(x*64+0.5,256); ctx.stroke(); }
+      for (let y=0;y<=4;y++){ ctx.beginPath(); ctx.moveTo(0,y*64+0.5); ctx.lineTo(768,y*64+0.5); ctx.stroke(); }
+      if (app.atlasMode === 'collider') {
+        ctx.strokeStyle = '#c8a96a'; ctx.fillStyle = 'rgba(200,169,106,0.22)'; ctx.lineWidth = 1.5;
+        BLOB_47_MASKS.forEach((m, idx) => {
+          const poly = getTileCollisionPoly(m, 64); if (!poly) return;
+          const ox = (idx%12)*64, oy = Math.floor(idx/12)*64;
+          ctx.beginPath(); poly.forEach(([px,py],i)=> i?ctx.lineTo(ox+px,oy+py):ctx.moveTo(ox+px,oy+py));
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        });
+      }
+    }
+
+    // ---------- 60 FPS Hero Live World Render Loop ----------
+    const hCanvas = document.getElementById('heroCanvas'), hCtx = hCanvas.getContext('2d');
+
+    function renderHeroLoop(now) {
+      if (!app.landRGB) { requestAnimationFrame(renderHeroLoop); return; }
+      const tSec = now / 1000, pal = getPal();
+      if (!app.frameImg) app.frameImg = hCtx.createImageData(Wpx, Hpx);
+      const dst = app.frameImg.data;
+
+      if (app.proj === 'topdown') {
+        dst.set(app.landRGB);
+        const fU = tSec*7.5, fV = tSec*3.2;
+        for (let y=0;y<Hpx;y++) for (let x=0;x<Wpx;x++){
+          const i=y*Wpx+x; if (!app.waterMask[i]) continue;
+          const d=app.shoreDist[i], p=i*4;
+          const tx=((x+fU+Math.sin(y*0.14+tSec*2.2)*2)&63), ty=((y+fV+Math.cos(x*0.11-tSec*1.7)*1.3)&63);
+          const bp=(ty*64+tx)*4, lum=(app.basePx[bp]*0.25+app.basePx[bp+1]*0.5+app.basePx[bp+2]*0.25)/255;
+          let r,g,b;
+          if (d < 7.5){
+            const k=d/7.5, wb=0.38+k*0.54;
+            r=pal.bed[0]*(1-wb)+(pal.shallow[0]*(1-k*0.35)+pal.mid[0]*k*0.35)*wb;
+            g=pal.bed[1]*(1-wb)+(pal.shallow[1]*(1-k*0.35)+pal.mid[1]*k*0.35)*wb;
+            b=pal.bed[2]*(1-wb)+(pal.shallow[2]*(1-k*0.35)+pal.mid[2]*k*0.35)*wb;
+          } else {
+            const k=Math.min(1,(d-7.5)/18);
+            r=pal.mid[0]*(1-k)+pal.deep[0]*k; g=pal.mid[1]*(1-k)+pal.deep[1]*k; b=pal.mid[2]*(1-k)+pal.deep[2]*k;
+          }
+          const tm=0.78+lum*0.36; r=r*0.78*tm+app.basePx[bp]*0.22; g=g*0.78*tm+app.basePx[bp+1]*0.22; b=b*0.78*tm+app.basePx[bp+2]*0.22;
+          const w1=sampleWave(x*1.35+tSec*7.5,y*1.35+tSec*3.5), w2=sampleWave(x*1.15-tSec*5.2+43,y*1.45-tSec*4.1+19);
+          const ridge=1-Math.abs(w1-w2)*3.8;
+          if (ridge>0.52&&d<24){ const cs=(ridge-0.52)*(d<10?0.7:0.32); r+=pal.caus[0]*cs; g+=pal.caus[1]*cs; b+=pal.caus[2]*cs; }
+          const nd=app.northDist[i];
+          if (nd>0&&nd<=15){
+            const ry=y-Math.round(nd*1.5+1);
+            if(ry>=0){ const rx=Math.max(0,Math.min(Wpx-1,x+Math.round((sampleWave(x*0.9+tSec*4,y*1.8-tSec*5)-0.5)*2.4)));
+              const ri=ry*Wpx+rx; if(!app.waterMask[ri]){ const rp=ri*4, fr=Math.pow(1-nd/15,1.35)*0.42;
+                r=r*(1-fr)+app.refSrc[rp]*fr*0.88; g=g*(1-fr)+app.refSrc[rp+1]*fr*0.94; b=b*(1-fr)+app.refSrc[rp+2]*fr*1.04; } }
+          }
+          if (app.shadowW[i]>0){ const sf=1-app.shadowW[i]*0.38; r*=sf*0.9; g*=sf*0.95; b*=sf*1.06; }
+          const dE=d+(sampleWave(x*1.5+tSec*2.8,y*1.5+tSec*2)-0.5)*1.5;
+          if (dE<1.45){ const fm=0.58*Math.max(0,1-dE/1.75); r=r*(1-fm)+pal.foam[0]*fm; g=g*(1-fm)+pal.foam[1]*fm; b=b*(1-fm)+pal.foam[2]*fm; }
+          if (d>3.5 && w1*w2>0.575){ const gs=Math.min(0.6,(w1*w2-0.575)*6); r=r*(1-gs)+pal.glint[0]*gs; g=g*(1-gs)+pal.glint[1]*gs; b=b*(1-gs)+pal.glint[2]*gs; }
+          dst[p]=clamp255(r); dst[p+1]=clamp255(g); dst[p+2]=clamp255(b); dst[p+3]=255;
+        }
+        hCtx.putImageData(app.frameImg, 0, 0);
+
+        // Lilies, Flowers, Lanterns, Locked-Trunk Trees
+        app.lilies.forEach(l => {
+          const bob = Math.round(Math.sin(tSec*2+l.ph)*0.4);
+          [[-3,0,2.4],[2,1,2]].forEach(([ox,oy,r])=>{ hCtx.fillStyle='rgba(8,38,48,0.4)'; drawPixDisc(hCtx,l.x+ox,l.y+oy+1+bob,r); hCtx.fillStyle='#234a28'; drawPixDisc(hCtx,l.x+ox,l.y+oy+bob,r); hCtx.fillStyle='#4e8236'; drawPixDisc(hCtx,l.x+ox-0.3,l.y+oy-0.3+bob,r*0.7); });
+        });
+        app.flowers.forEach(f => {
+          const sw=Math.round(Math.sin(tSec*1.9-(f.x*0.02+f.y*0.012))*0.5);
+          hCtx.fillStyle='#285227'; hCtx.fillRect(f.x-1,f.y,3,1);
+          hCtx.fillStyle=f.c; hCtx.fillRect(f.x+sw,f.y-2,1,2); hCtx.fillRect(f.x-1+sw,f.y-1,3,1);
+        });
+        app.lanterns.forEach(l => {
+          hCtx.fillStyle='#475569'; hCtx.fillRect(l.x-2,l.y,5,2); hCtx.fillStyle='#64748b'; hCtx.fillRect(l.x-1,l.y-4,3,4);
+          hCtx.fillStyle=app.tod!=='day'?'#fde047':'#cbd5e1'; hCtx.fillRect(l.x-1,l.y-6,3,2);
+          hCtx.fillStyle='#334155'; hCtx.fillRect(l.x-3,l.y-7,7,1);
+        });
+        app.trees.forEach(t => {
+          const sw = Math.round(Math.sin(tSec*1.6-(t.x*0.02+t.y*0.012)+t.ph*0.2)*0.6);
+          hCtx.fillStyle='rgba(10,36,52,0.34)'; hCtx.beginPath(); hCtx.ellipse(t.x+5,t.y+2,9.5,4.8,0,0,6.28); hCtx.fill();
+          const spr = app.treeSprites[t.sp][t.v];
+          hCtx.drawImage(spr, 0, 24, 32, 14, t.x-16, t.y-10, 32, 14);
+          hCtx.drawImage(spr, 0, 0, 32, 25, t.x-16+sw, t.y-34, 32, 25);
+        });
+        // Filmic soft-light grading
+        if (app.tod === 'golden') {
+          hCtx.save(); hCtx.globalCompositeOperation='soft-light';
+          const g=hCtx.createLinearGradient(0,0,Wpx,Hpx); g.addColorStop(0,'rgba(255,214,130,0.34)'); g.addColorStop(1,'rgba(22,42,86,0.32)');
+          hCtx.fillStyle=g; hCtx.fillRect(0,0,Wpx,Hpx); hCtx.restore();
+        } else if (app.tod === 'night') {
+          hCtx.fillStyle='rgba(8,18,46,0.42)'; hCtx.fillRect(0,0,Wpx,Hpx);
+          hCtx.save(); hCtx.globalCompositeOperation='lighter';
+          app.lanterns.forEach(l => {
+            const lg=hCtx.createRadialGradient(l.x,l.y-5,1,l.x,l.y-5,28);
+            lg.addColorStop(0,'rgba(255,224,138,0.48)'); lg.addColorStop(1,'rgba(255,180,70,0)');
+            hCtx.fillStyle=lg; hCtx.fillRect(l.x-28,l.y-33,56,56);
+          });
+          hCtx.restore();
+        }
+      } else if (app.proj === 'iso') {
+        // Crisp 2:1 Pixel-Mapped Isometric Diorama
+        const N=14, ox0=7, oy0=1, hw=16, hh=8, elH=11, oX=Wpx>>1, oY=(Hpx>>1)-98;
+        for (let y=0;y<Hpx;y++) for (let x=0;x<Wpx;x++){ const p=(y*Wpx+x)*4, k=y/Hpx; dst[p]=12*(1-k)+8*k; dst[p+1]=15*(1-k)+11*k; dst[p+2]=14*(1-k)+12*k; dst[p+3]=255; }
+        const setP=(x,y,r,g,b)=>{ if(x>=0&&x<Wpx&&y>=0&&y<Hpx){ const p=(y*Wpx+x)*4; dst[p]=clamp255(r); dst[p+1]=clamp255(g); dst[p+2]=clamp255(b); dst[p+3]=255; } };
+        const isW=(gx,gy)=>gx>=0&&gy>=0&&gx<MAP_W&&gy<MAP_H&&app.grid[gy*MAP_W+gx]===0;
+        const cells = Array.from({length:N},(_,iy)=>Array.from({length:N},(_,ix)=>{
+          const gx=ox0+ix, gy=oy0+iy, land=app.grid[gy*MAP_W+gx]===1;
+          if(!land) return {k:'water',el:0,gx,gy};
+          const tw=isW(gx-1,gy)||isW(gx+1,gy)||isW(gx,gy-1)||isW(gx,gy+1);
+          const hi=!tw&&smoothNoise(gx*0.34,gy*0.34,97)>0.60&&ix>0&&iy>0&&ix<N-1&&iy<N-1;
+          return {k:tw&&app.biome==='meadow'&&smoothNoise(gx*0.3,gy*0.3,13)>0.56?'beach':'land', el:hi?2:(tw?0.6:1), gx, gy};
+        }));
+        const props=[];
+        for(let sum=0;sum<=(N-1)*2;sum++) for(let ix=0;ix<N;ix++){
+          const iy=sum-ix; if(iy<0||iy>=N) continue;
+          const cell=cells[iy][ix], cx=oX+(ix-iy)*hw, cy=Math.round(oY+(ix+iy)*hh-cell.el*elH);
+          if(cell.k==='water'){
+            const wy=cy+3, nl=ix>0&&cells[iy][ix-1].el>0, nu=iy>0&&cells[iy-1][ix].el>0;
+            for(let dy=-hh;dy<=hh;dy++){ const sp=Math.round(hw*(1-Math.abs(dy)/hh));
+              for(let dx=-sp;dx<=sp;dx++){
+                const u=0.5+(dx/hw+dy/hh)*0.5, v=0.5+(dy/hh-dx/hw)*0.5, wx=cell.gx*20+u*20, wz=cell.gy*20+v*20;
+                const w1=sampleWave(wx*1.4+tSec*7,wz*1.4+tSec*3.5), w2=sampleWave(wx*1.2-tSec*5+41,wz*1.3-tSec*4);
+                const caus=Math.max(0,1-Math.abs(w1-w2)*3.8-0.54);
+                const sh=(nl&&u<0.35)||(nu&&v<0.35)?0.74:1;
+                setP(cx+dx,wy+dy,(pal.mid[0]+caus*pal.caus[0]*0.6)*sh,(pal.mid[1]+caus*pal.caus[1]*0.6)*sh,(pal.mid[2]+caus*pal.caus[2]*0.6)*sh);
+              }
+            }
+            if(iy===N-1) for(let dx=-hw;dx<0;dx++){ const ty=Math.round(wy+((dx+hw)/hw)*hh); for(let dy=0;dy<12;dy++) setP(cx+dx,ty+dy,pal.deep[0]*1.1,pal.deep[1]*1.15,pal.deep[2]*1.2); }
+            if(ix===N-1) for(let dx=0;dx<=hw;dx++){ const ty=Math.round(wy+((hw-dx)/hw)*hh); for(let dy=0;dy<12;dy++) setP(cx+dx,ty+dy,pal.deep[0]*0.8,pal.deep[1]*0.85,pal.deep[2]*0.95); }
+          } else {
+            const lh=iy===N-1?Math.round(cell.el*elH+14):Math.max(0,Math.round((cell.el-cells[iy+1][ix].el)*elH)+5);
+            const rh=ix===N-1?Math.round(cell.el*elH+14):Math.max(0,Math.round((cell.el-cells[iy][ix+1].el)*elH)+5);
+            for(let dx=-hw;dx<0;dx++){ const ty=Math.round(cy+((dx+hw)/hw)*hh); for(let dy=0;dy<lh;dy++){ const [r,g,b]=shadeCliff(cx+dx,ty+dy,dy+1,lh); setP(cx+dx,ty+dy,dy<2&&app.biome==='meadow'?58:r*1.05,dy<2&&app.biome==='meadow'?102:g*1.02,dy<2&&app.biome==='meadow'?42:b); } }
+            for(let dx=0;dx<=hw;dx++){ const ty=Math.round(cy+((hw-dx)/hw)*hh); for(let dy=0;dy<rh;dy++){ const [r,g,b]=shadeCliff(cx+dx,ty+dy,dy+1,rh); setP(cx+dx,ty+dy,dy<2&&app.biome==='meadow'?38:r*0.74,dy<2&&app.biome==='meadow'?74:g*0.78,dy<2&&app.biome==='meadow'?36:b*0.85); } }
+            for(let dy=-hh;dy<=hh;dy++){ const sp=Math.round(hw*(1-Math.abs(dy)/hh));
+              for(let dx=-sp;dx<=sp;dx++){
+                const u=0.5+(dx/hw+dy/hh)*0.5, v=0.5+(dy/hh-dx/hw)*0.5, wx=(cell.gx*20+u*20)|0, wz=(cell.gy*20+v*20)|0;
+                const tp=((wz&63)*64+(wx&63))*4, lift=cell.el===2?1.08:1;
+                if(cell.k==='beach') setP(cx+dx,cy+dy,214,190,140);
+                else setP(cx+dx,cy+dy,app.topPx[tp]*lift,app.topPx[tp+1]*lift,app.topPx[tp+2]*lift);
+              }
+            }
+            if(cell.k==='land'&&hash2(cell.gx,cell.gy,app.seed^91)<0.18){
+              const spPool=app.biome==='snow'?['pine']:app.biome==='lava'?['maple']:['oak','pine','sakura','maple'];
+              props.push({cx,cy,sp:spPool[Math.floor(hash2(ix,iy,19)*spPool.length)],v:(ix+iy)&1});
+            }
+          }
+        }
+        hCtx.putImageData(app.frameImg, 0, 0);
+        props.forEach(pr => hCtx.drawImage(app.treeSprites[pr.sp][pr.v], pr.cx-12, pr.cy-26, 24, 29));
+      } else {
+        // Side-View Platformer Cross-Section
+        const sg=app.sideGrid, wl=Math.round(MAP_H*0.74)*WT+2;
+        const sky = app.tod==='night'?[[7,12,28],[22,42,78]]:app.tod==='day'?[[38,98,166],[186,226,246]]:[[24,30,60],[214,136,92]];
+        const gv=(gx,gy)=>(gx<0||gx>=MAP_W||gy>=MAP_H)?1:(gy<0?0:(sg[gy*MAP_W+gx]===1?1:0));
+        const solid=new Uint8Array(Wpx*Hpx);
+        for(let y=0;y<Hpx;y++){ const gy=(y+0.5)/WT-0.5,y0=Math.floor(gy),fy=gy-y0,sy=fy*fy*(3-2*fy);
+          for(let x=0;x<Wpx;x++){ const gx=(x+0.5)/WT-0.5,x0=Math.floor(gx),fx=gx-x0,sx=fx*fx*(3-2*fx);
+            const v=(gv(x0,y0)*(1-sx)+gv(x0+1,y0)*sx)*(1-sy)+(gv(x0,y0+1)*(1-sx)+gv(x0+1,y0+1)*sx)*sy;
+            if(v+(smoothNoise(x*0.07,y*0.07,app.seed&255)-0.5)*0.22 >= 0.48) solid[y*Wpx+x]=1;
+          }
+        }
+        const sX=Wpx*0.36, sY=app.tod==='golden'?84:48;
+        for(let y=0;y<Hpx;y++) for(let x=0;x<Wpx;x++){
+          const i=y*Wpx+x, p=i*4;
+          if(solid[i]){
+            let aA=99; for(let dy=1;dy<=9;dy++) if(y-dy<0||!solid[(y-dy)*Wpx+x]){ aA=dy; break; }
+            const tp=((y&63)*64+(x&63))*4;
+            if(aA<=5&&y<wl+4){ dst[p]=app.topPx[tp]*(aA===1?1.18:1); dst[p+1]=app.topPx[tp+1]*(aA===1?1.18:1); dst[p+2]=app.topPx[tp+2]; dst[p+3]=255; }
+            else { const d=Math.max(0.45,1-(y/Hpx)*0.45); dst[p]=clamp255((app.dirtPx[tp]*0.6+28)*d); dst[p+1]=clamp255((app.dirtPx[tp+1]*0.54+24)*d); dst[p+2]=clamp255((app.dirtPx[tp+2]*0.5+26)*d); dst[p+3]=255; }
+          } else {
+            const k=y/Hpx; let r=sky[0][0]*(1-k)+sky[1][0]*k, g=sky[0][1]*(1-k)+sky[1][1]*k, b=sky[0][2]*(1-k)+sky[1][2]*k;
+            const sd=Math.hypot(x-sX,y-sY);
+            if(sd<10){ r=254;g=236;b=168; } else if(sd<46){ const hk=Math.pow(1-sd/46,2.2)*0.32; r+=255*hk;g+=214*hk;b+=138*hk; }
+            const r1=Hpx*0.60-Math.abs(Math.sin(x*0.01+1.1))*48;
+            if(y>=r1){ r=r*0.3+48*0.7; g=g*0.3+40*0.7; b=b*0.3+58*0.7; }
+            if(sg[(y/WT|0)*MAP_W+(x/WT|0)]===2 && y>=wl){
+              const w1=sampleWave(x*1.4+tSec*7,y*1.5+tSec*4), w2=sampleWave(x*1.2-tSec*5,y*1.4-tSec*3);
+              const caus=Math.max(0,1-Math.abs(w1-w2)*3.8-0.52);
+              r=pal.shallow[0]+caus*pal.caus[0]*0.6; g=pal.shallow[1]+caus*pal.caus[1]*0.6; b=pal.shallow[2]+caus*pal.caus[2]*0.6;
+            }
+            dst[p]=clamp255(r); dst[p+1]=clamp255(g); dst[p+2]=clamp255(b); dst[p+3]=255;
+          }
+        }
+        hCtx.putImageData(app.frameImg, 0, 0);
+        // Place 5 hero trees on exposed open-sky side-view ledges
+        [4, 21, 24].forEach((tx, idx) => {
+          for(let ty=2;ty<MAP_H-2;ty++) if(sg[ty*MAP_W+tx]===1&&sg[(ty-1)*MAP_W+tx]===0){
+            const sp=['maple','pine','oak'][idx%3];
+            hCtx.drawImage(app.treeSprites[sp][idx%2], tx*WT-6, ty*WT-33); break;
+          }
+        });
+      }
+      requestAnimationFrame(renderHeroLoop);
+    }
+
+    // ---------- Production Engine Export Generators ----------
+    function genGodotTscn() {
+      const bytes = [0, 0], pushU16 = v => { const u=v&0xFFFF; bytes.push(u&255,(u>>8)&255); };
+      for (let y=0;y<MAP_H;y++) for (let x=0;x<MAP_W;x++) {
+        const tid = app.grid[y*MAP_W+x]===1 ? (MASK_TO_IDX.get(getCellMask(x,y))??46) : 47;
+        pushU16(x); pushU16(y); pushU16(0); pushU16(tid%12); pushU16(Math.floor(tid/12)); pushU16(0);
+      }
+      return `[gd_scene load_steps=6 format=3]
+
+[ext_resource type="TileSet" path="res://godot/godot4_hd2d_terrainset_32px.tres" id="1_tileset"]
+[ext_resource type="Shader" path="res://godot/godot4_living_water.gdshader" id="2_water_shader"]
+[ext_resource type="Texture2D" path="res://assets/spriteterrain_47blob_32px.png" id="3_water_tex"]
+[ext_resource type="Texture2D" path="res://assets/world_${app.seed}_shore_sdf.png" id="4_shore_sdf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("2_water_shader")
+shader_parameter/shore_sdf = ExtResource("4_shore_sdf")
+shader_parameter/flow_speed = 1.00
+
+[node name="SpriteTerrainWorld_${app.seed}" type="Node2D"]
+
+[node name="WaterBackdrop" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_water")
+offset_right = 896.0
+offset_bottom = 544.0
+texture = ExtResource("3_water_tex")
+stretch_mode = 1
+
+[node name="TerrainLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray(${bytes.slice(0, 74).join(', ')}, ...)
+tile_set = ExtResource("1_tileset")
+y_sort_enabled = true`;
+    }
+
+    function genGodotShader() {
+      return `// SpriteTerrain v1.0 — Godot 4 Living Water Shader (Shore SDF Parity)
+shader_type canvas_item;
+
+uniform sampler2D shore_sdf : filter_linear; // world_${app.seed}_shore_sdf.png
+uniform float flow_speed : hint_range(0.0, 3.0) = 1.0;
+uniform vec4 shallow_color : source_color = vec4(0.24, 0.81, 0.78, 1.0);
+uniform vec4 deep_color : source_color = vec4(0.05, 0.24, 0.41, 1.0);
+uniform vec4 foam_color : source_color = vec4(0.96, 0.98, 1.0, 1.0);
+
+void fragment() {
+  float t = TIME * flow_speed;
+  float shore_d = texture(shore_sdf, UV).r * 32.0;
+  float depth_k = clamp(shore_d / 18.0, 0.0, 1.0);
+  vec3 col = mix(shallow_color.rgb, deep_color.rgb, depth_k);
+  float inner_foam = smoothstep(1.8, 0.2, shore_d + sin(UV.x * 40.0 + t * 2.4) * 0.6) * 0.65;
+  COLOR = vec4(mix(col, foam_color.rgb, inner_foam), 1.0);
+}`;
+    }
+
+    function genLdtkSample() {
+      return JSON.stringify({
+        jsonVersion: '1.5.3', defaultGridSize: 32,
+        defs: { tilesets: [{ uid: 1, identifier: 'SpriteTerrain_Blob47', relPath: '../assets/spriteterrain_47blob_32px.png', pxWid: 384, pxHei: 128, tileGridSize: 32 }] },
+        levels: [{ uid: 100, identifier: `World_${app.seed}`, pxWid: MAP_W * 32, pxHei: MAP_H * 32, layerInstances: [{ __identifier: 'Terrain', __type: 'IntGrid', __cWid: MAP_W, __cHei: MAP_H, intGridCsv: Array.from(app.grid.slice(0, 24)) }] }]
+      }, null, 2);
+    }
+
+    function genTiledTsxSample() {
+      const sample = BLOB_47_MASKS.slice(0, 5).map((m, i) => {
+        const poly = getTileCollisionPoly(m, 32);
+        return ` <tile id="${i}"><objectgroup draworder="index"><object id="1" x="0" y="0"><polygon points="${poly.map(([x,y])=>`${x},${y}`).join(' ')}"/></object></objectgroup></tile>`;
+      }).join('\n');
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<tileset version="1.10" name="spriteterrain_47blob" tilewidth="32" tileheight="32" tilecount="48" columns="12">\n <image source="spriteterrain_47blob_32px.png" width="384" height="128"/>\n${sample}\n</tileset>`;
+    }
+
+    function genUnitySample() {
+      return JSON.stringify({
+        generator: 'SpriteTerrain v1.0', format: 'Unity_2D_RuleTile_47Blob', tileSizePx: 32, ruleCount: 47,
+        m_TilingRules: BLOB_47_MASKS.slice(0, 4).map((m, idx) => ({ tileIndex: idx, atlasCoord: [idx%12, Math.floor(idx/12)], colliderType: m===255?'None':'Grid' }))
+      }, null, 2);
+    }
+
+    function refreshExports() {
+      const map = {
+        tscn:   { label: `godot/world_${app.seed}.tscn`, code: genGodotTscn() },
+        shader: { label: `godot/godot4_living_water.gdshader`, code: genGodotShader() },
+        ldtk:   { label: `ldtk/world_${app.seed}.ldtk`, code: genLdtkSample() },
+        tiled:  { label: `tiled/spriteterrain_47blob_32px.tsx`, code: genTiledTsxSample() },
+        unity:  { label: `unity/SpriteTerrain_RuleTile_47_32px.json`, code: genUnitySample() }
+      };
+      const cur = map[app.exportTab] || map.tscn;
+      document.getElementById('exportFileLabel').textContent = cur.label;
+      document.getElementById('exportCodeBox').textContent = cur.code;
+    }
+
+    // Minimal zero-dependency ZIP exporter
+    const CRC_T = (() => { const t = new Uint32Array(256); for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0;} return t; })();
+    function crc32(b) { let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c=CRC_T[(c^b[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+    function buildZip(files) {
+      const enc = new TextEncoder(), loc=[], cen=[]; let off=0;
+      for (const f of files) {
+        const nb=enc.encode(f.name), crc=crc32(f.data), sz=f.data.length;
+        const lh=new Uint8Array(30+nb.length), lv=new DataView(lh.buffer);
+        lv.setUint32(0,0x04034b50,true); lv.setUint16(4,20,true); lv.setUint32(14,crc,true); lv.setUint32(18,sz,true); lv.setUint32(22,sz,true); lv.setUint16(26,nb.length,true); lh.set(nb,30);
+        loc.push(lh, f.data);
+        const ch=new Uint8Array(46+nb.length), cv=new DataView(ch.buffer);
+        cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true); cv.setUint32(16,crc,true); cv.setUint32(20,sz,true); cv.setUint32(24,sz,true); cv.setUint16(28,nb.length,true); cv.setUint32(42,off,true); ch.set(nb,46);
+        cen.push(ch); off += lh.length + sz;
+      }
+      const cdSz=cen.reduce((a,b)=>a+b.length,0), eocd=new Uint8Array(22), ev=new DataView(eocd.buffer);
+      ev.setUint32(0,0x06054b50,true); ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true); ev.setUint32(12,cdSz,true); ev.setUint32(16,off,true);
+      return new Blob([...loc, ...cen, eocd], { type: 'application/zip' });
+    }
+
+    async function exportBundleZip() {
+      const enc = new TextEncoder();
+      const toB = c => new Promise(res => c.toBlob(b => b.arrayBuffer().then(ab => res(new Uint8Array(ab))), 'image/png'));
+      const sdfC = makeCanvas(Wpx, Hpx), id = sdfC.ctx.createImageData(Wpx, Hpx), d = id.data;
+      for (let i=0;i<app.shoreDist.length;i++){ const v=clamp255((Math.min(32,app.shoreDist[i])/32)*255), p=i*4; d[p]=v;d[p+1]=v;d[p+2]=v;d[p+3]=255; }
+      sdfC.ctx.putImageData(id, 0, 0);
+
+      const zip = buildZip([
+        { name: 'assets/spriteterrain_47blob_32px.png', data: await toB(app.atlasCanvas) },
+        { name: 'assets/spriteterrain_47blob_32px_normal.png', data: await toB(app.normalCanvas) },
+        { name: `assets/world_${app.seed}_shore_sdf.png`, data: await toB(sdfC.c) },
+        { name: `godot/world_${app.seed}.tscn`, data: enc.encode(genGodotTscn()) },
+        { name: 'godot/godot4_living_water.gdshader', data: enc.encode(genGodotShader()) },
+        { name: `ldtk/world_${app.seed}.ldtk`, data: enc.encode(genLdtkSample()) },
+        { name: 'tiled/spriteterrain_47blob_32px.tsx', data: enc.encode(genTiledTsxSample()) },
+        { name: 'unity/SpriteTerrain_RuleTile_47_32px.json', data: enc.encode(genUnitySample()) }
+      ]);
+      const u = URL.createObjectURL(zip), a = document.createElement('a');
+      a.href = u; a.download = `spriteterrain_bundle_${app.seed}.zip`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u);
+      showToast('Exported complete engine bundle (.zip)');
+    }
+
+    function showToast(msg) {
+      const st = document.getElementById('toastStack'), el = document.createElement('div');
+      el.className = 'toast-noble px-4 py-2.5 rounded-full border border-[#c8a96a]/45 bg-[#101311]/95 text-[#f2efe9] text-[12px] shadow-2xl';
+      el.textContent = msg; st.appendChild(el); setTimeout(() => el.remove(), 2600);
+    }
+
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
+      } else fallbackCopy(txt, msg);
+    }
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (_) {} ta.remove();
+    }
+
+    // ---------- Events & Scroll Reveal ----------
+    function wireUI() {
+      document.querySelectorAll('.hproj-btn').forEach(b => b.addEventListener('click', () => {
+        app.proj = b.dataset.hproj;
+        document.querySelectorAll('.hproj-btn').forEach(x => x.classList.toggle('active', x.dataset.hproj === app.proj));
+      }));
+      document.querySelectorAll('.hbiome-btn').forEach(b => b.addEventListener('click', () => {
+        app.biome = b.dataset.hbiome;
+        document.querySelectorAll('.hbiome-btn').forEach(x => x.classList.toggle('active', x.dataset.hbiome === app.biome));
+        rebuildWorld(); synthesizeAtlas();
+      }));
+      document.querySelectorAll('.htod-btn').forEach(b => b.addEventListener('click', () => {
+        app.tod = b.dataset.htod;
+        document.querySelectorAll('.htod-btn').forEach(x => x.classList.toggle('active', x.dataset.htod === app.tod));
+        synthesizeAtlas();
+      }));
+      document.getElementById('btnHeroSeed').addEventListener('click', () => generateWorld(Math.floor(10000 + Math.random() * 89999)));
+
+      // Interactive painting right on the Hero canvas!
+      let painting = false, pVal = 1;
+      const paintHero = (e, val) => {
+        if (app.proj !== 'topdown') return;
+        const r = hCanvas.getBoundingClientRect();
+        const gx = Math.floor(((e.clientX - r.left) / r.width) * MAP_W);
+        const gy = Math.floor(((e.clientY - r.top) / r.height) * MAP_H);
+        let ch = false;
+        for (let dy=-1;dy<=0;dy++) for (let dx=-1;dx<=0;dx++){
+          const nx=gx+dx, ny=gy+dy;
+          if(nx>=0&&ny>=0&&nx<MAP_W&&ny<MAP_H&&app.grid[ny*MAP_W+nx]!==val){ app.grid[ny*MAP_W+nx]=val; ch=true; }
+        }
+        if (ch) rebuildWorld();
+      };
+      hCanvas.addEventListener('contextmenu', e => e.preventDefault());
+      hCanvas.addEventListener('mousedown', e => { painting = true; pVal = e.button === 2 ? 0 : 1; paintHero(e, pVal); });
+      window.addEventListener('mousemove', e => { if (painting) paintHero(e, pVal); });
+      window.addEventListener('mouseup', () => { painting = false; });
+
+      document.querySelectorAll('.amode-btn').forEach(b => b.addEventListener('click', () => {
+        app.atlasMode = b.dataset.amode;
+        document.querySelectorAll('.amode-btn').forEach(x => x.classList.toggle('active', x.dataset.amode === app.atlasMode));
+        drawAtlasPreview();
+      }));
+      document.getElementById('atlasPreviewCanvas').addEventListener('mousemove', e => {
+        const r = e.target.getBoundingClientRect();
+        const col = Math.floor(((e.clientX - r.left) / r.width) * 12), row = Math.floor(((e.clientY - r.top) / r.height) * 4);
+        const idx = row * 12 + col;
+        if (idx >= 0 && idx < 47) {
+          const m = BLOB_47_MASKS[idx];
+          const dirs = [[1,'N'],[2,'NE'],[4,'E'],[8,'SE'],[16,'S'],[32,'SW'],[64,'W'],[128,'NW']].filter(([b])=>m&b).map(([,n])=>n).join('+') || 'ISOLATED';
+          document.getElementById('atlasHoverReadout').textContent = `Tile #${idx} (${col}:${row}) · Mask ${m} [${dirs}]`;
+        } else {
+          document.getElementById('atlasHoverReadout').textContent = `Tile #47 (11:3) · Flowing Base Water`;
+        }
+      });
+
+      document.querySelectorAll('.etab-btn').forEach(b => b.addEventListener('click', () => {
+        app.exportTab = b.dataset.etab;
+        document.querySelectorAll('.etab-btn').forEach(x => x.classList.toggle('active', x.dataset.etab === app.exportTab));
+        refreshExports();
+      }));
+
+      ['btnNavExport', 'btnHeroExport', 'btnSectionZip'].forEach(id => document.getElementById(id).addEventListener('click', exportBundleZip));
+      document.getElementById('btnCopyExport').addEventListener('click', () => copyText(document.getElementById('exportCodeBox').textContent, 'Copied engine code'));
+      const cliCmd = 'node packages/cli/bin/spriteterrain.mjs generate --seed 73104 --size 64x40 --tile 32 --proj topdown --out ./export';
+      document.getElementById('btnHeroCopyCli').addEventListener('click', () => copyText(cliCmd, 'Copied CLI command'));
+      document.getElementById('btnCopyCli2').addEventListener('click', () => copyText(cliCmd, 'Copied CLI command'));
+      document.getElementById('btnCopyMcp').addEventListener('click', () => copyText(document.getElementById('mcpConfigPre').textContent, 'Copied MCP JSON config'));
+
+      // Smooth IntersectionObserver editorial reveals
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
+
+    function boot() {
+      wireUI();
+      ['oak','pine','sakura','maple'].forEach(sp => { app.treeSprites[sp] = [0,1].map(v => buildTreeSprite(sp, v)); });
+      let loaded = 0;
+      Object.entries(BUILTIN_TEX).forEach(([k, src]) => {
+        const img = new Image();
+        img.onload = () => {
+          app.tex[k] = img;
+          if (++loaded === 3) {
+            app.tex.snow = synthBiomeTex('snow'); app.tex.sand = synthBiomeTex('sand');
+            app.tex.basalt = synthBiomeTex('basalt'); app.tex.lava = synthBiomeTex('lava');
+            generateWorld(73104);
+            requestAnimationFrame(renderHeroLoop);
+          }
+        };
+        img.src = src;
+      });
+    }
+    window.addEventListener('DOMContentLoaded', boot);
+  </script>
+</body>
+</html>
+
