@@ -16,6 +16,8 @@ Drop 2–3 textures into **SpriteTerrain** (auto-seamed & palette-matched) to sy
 
 ---
 
+[![sprite-terrain MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/waterdolphinkiller/sprite-terrain/badges/card.svg)](https://glama.ai/mcp/servers/waterdolphinkiller/sprite-terrain)
+
 ## Why SpriteTerrain?
 
 - **Drop-In Seamless Processing**: Upload any raw image or AI texture — automatic half-shift diamond feathering (`Auto-Seamless`) and optional pixel palette quantization (`Palette Match`) eliminate cross-seams immediately, with full `128×128 (HD)` tile support.
