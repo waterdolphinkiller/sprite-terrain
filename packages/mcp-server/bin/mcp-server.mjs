@@ -3,7 +3,7 @@ import readline from 'node:readline';
 import {
   BLOB_47_MASKS, MASK_TO_IDX, canonicalizeMask, getTileCollisionPoly,
   generateWorldGrid, genGodot4Tres, genGodot4Tscn, genGodotWaterShader, genTiledTsx, genUnityRuleTile
-} from '../../core/dist/terrain47.mjs';
+} from '../../core/src/terrain47.mjs';
 
 const TOOLS = [
   {

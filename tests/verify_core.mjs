@@ -7,7 +7,7 @@ import {
   BLOB_47_MASKS, canonicalizeMask, getTileCollisionPoly, generateWorldGrid,
   encodeGodot43TileMapData, genGodot4Tres, genGodot4Tscn, genGodotWaterShader,
   genTiledTsx, genTiledTmj, genUnityRuleTile, genLdtkJson
-} from '../packages/core/dist/terrain47.mjs';
+} from '../packages/core/src/terrain47.mjs';
 
 // 1. Verify exact 47 canonical Blob bitmasks
 assert.equal(BLOB_47_MASKS.length, 47, 'Must produce exactly 47 canonical blob masks');

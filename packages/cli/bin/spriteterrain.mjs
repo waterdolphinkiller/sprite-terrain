@@ -4,7 +4,7 @@ import path from 'node:path';
 import {
   generateWorldGrid, genGodot4Tres, genGodot4Tscn, genGodotWaterShader,
   genTiledTsx, genTiledTmj, genUnityRuleTile, genLdtkJson
-} from '../../core/dist/terrain47.mjs';
+} from '../../core/src/terrain47.mjs';
 
 const args = process.argv.slice(2);
 const cmd = args[0] || 'help';
