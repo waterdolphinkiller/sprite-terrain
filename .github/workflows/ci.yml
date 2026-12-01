@@ -15,4 +15,4 @@ jobs:
         with:
           node-version: 20
       - name: Run Core, CLI & MCP End-to-End Tests
-        run: node tests/verify_core.mjs
+        run: node tests/verify_core.mjs && node tests/verify_template.mjs

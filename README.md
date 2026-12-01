@@ -34,6 +34,34 @@ Drop 2–3 textures into **SpriteTerrain** (auto-seamed & palette-matched) to sy
 
 ---
 
+## Use Your Own Art: 10 Tiles In, 47 Tiles Out
+
+Drawing all 47 blob combinations by hand is the slow part of autotiling. Draw **10 tiles** instead and SpriteTerrain assembles the rest.
+
+```
+ col 0          col 1          col 2          col 3
+┌────────────┬────────────┬────────────┬────────────────────┐
+│ outer TL   │ top edge   │ outer TR   │ inner corners      │  row 0   (fully filled, all four
+├────────────┼────────────┼────────────┼────────────────────┤           corners notched)
+│ left edge  │ center     │ right edge │ (unused)           │  row 1
+├────────────┼────────────┼────────────┼────────────────────┤
+│ outer BL   │ bottom edge│ outer BR   │ (unused)           │  row 2
+└────────────┴────────────┴────────────┴────────────────────┘
+```
+
+The 3 × 3 block on the left is a small island. Every output tile is built from four quadrants, and each quadrant only depends on its two neighbouring edges and the corner between them. So any 47-blob tile can be assembled from these pieces: outer corner, side, edge, center, or inner corner.
+
+**In the browser:** open [`apps/template/index.html`](apps/template/index.html) (also linked as **Use My Own Tiles** on the home page). Download a blank template at your tile size, load your PNG, and you get the 47-tile atlas, a normal map, and a live map drawn with your tiles. Nothing is uploaded.
+
+**From the command line:**
+
+```bash
+node packages/cli/bin/spriteterrain.mjs template-guide --tile 16 --out template.png   # blank template to draw on
+node packages/cli/bin/spriteterrain.mjs from-template template.png --out ./export      # your art -> everything
+```
+
+`from-template` writes the 12 × 4 atlas (`spriteterrain_47blob_<size>px.png`, in the same tile order the exporters use), a luminance-based normal map for lit 2.5D scenes, and the Godot 4 `.tres`/`.tscn`, Tiled `.tsx`/`.tmj`, LDtk and Unity RuleTile files, with the atlas placed where each of them looks for it. The tile size is read from the template width (width ÷ 4) unless you pass `--tile`. Indexed (palette) PNGs from Aseprite, Pyxel Edit or LibreSprite work as-is.
+
 ## Quick Start
 
 ### 1. Zero-Build Web Studio (or GitHub Pages)

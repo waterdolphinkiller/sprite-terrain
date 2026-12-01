@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "npm --workspace=apps/studio run dev",
     "build": "tsc -b packages/core packages/cli packages/mcp-server",
-    "test": "node tests/verify_core.mjs",
+    "test": "node tests/verify_core.mjs && node tests/verify_template.mjs",
     "cli": "node packages/cli/dist/cli.js",
     "mcp": "node packages/mcp-server/dist/server.js"
   },
